@@ -51,26 +51,24 @@
 
 .upload-file-input {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: -1;
-}
-
-/* Label that covers the upload zone in empty state â€” direct tap = file picker */
-.upload-zone-label {
-  position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
   cursor: pointer;
-  z-index: 2;
+  z-index: 5;
+  -webkit-appearance: none;
   display: block;
-  -webkit-tap-highlight-color: transparent;
+  pointer-events: auto;
 }
 
-/* Hide the label when a file is loaded (use programmatic click instead) */
-.upload-zone.loaded .upload-zone-label {
+.upload-zone.loaded .upload-file-input {
+  display: none;
+  pointer-events: none;
+}
+
+/* Label is kept for accessibility but non-interfering */
+.upload-zone-label {
   display: none;
 }
 
@@ -119,11 +117,12 @@
   display: none;
   align-items: center;
   justify-content: center;
-  gap: 1.25rem;
+  gap: 0.75rem;
   width: 100%;
   flex-wrap: wrap;
-  z-index: 3;
+  z-index: 6;
   position: relative;
+  pointer-events: auto;
 }
 
 .upload-loaded-filename {
@@ -151,9 +150,14 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 0.35rem 0.75rem;
+  min-height: 36px;
   cursor: pointer;
   transition: all 0.18s ease;
   flex-shrink: 0;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .upload-clear-btn:hover {
@@ -174,9 +178,14 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 0.35rem 0.75rem;
+  min-height: 36px;
   cursor: pointer;
   transition: all 0.18s ease;
   flex-shrink: 0;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .upload-another-btn:hover {
@@ -377,6 +386,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  min-width: 0;
 }
 
 .proc-upload-col-label {
@@ -392,14 +402,15 @@
 /* Shrink the individual upload zones inside the row */
 .proc-upload-col .upload-zone {
   margin-bottom: 0;
-  padding: 1.5rem 1rem;
-  min-height: 0;
-  height: 155px;
+  padding: 1.25rem 0.75rem;
+  min-height: 140px;
+  height: auto;
 }
 
 .proc-upload-col .upload-zone.loaded {
   padding: 0.9rem 0.85rem;
-  height: 155px;
+  min-height: 110px;
+  height: auto;
 }
 
 .proc-upload-col .upload-zone-icon {
@@ -438,6 +449,18 @@
 
 @media (max-width: 520px) {
   .proc-upload-row {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .proc-upload-col .upload-zone {
+    padding: 1.1rem 0.75rem;
+    min-height: 120px;
+  }
+  .proc-upload-col .upload-zone.loaded {
+    padding: 0.75rem 0.75rem;
+    min-height: 90px;
+  }
+}
     flex-direction: column;
     gap: 0.75rem;
   }

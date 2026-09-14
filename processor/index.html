@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="./processor.css?v=1789409629" />
+  <link rel="stylesheet" href="./processor.css?v=1789414313" />
 </head>
 
 <body>
@@ -71,11 +71,10 @@
                 <input
                   type="file"
                   id="fileInputBefore"
-                  accept="audio/*,.mp3,.wav,.aif,.aiff,.flac,.ogg,.m4a,.aac,.opus"
+                  accept="audio/*,.mp3,.wav,.wave,.aif,.aiff,.flac,.ogg,.oga,.m4a,.m4b,.aac,.opus,.caf,.weba,.webm"
                   class="upload-file-input"
                   aria-label="Upload before audio file"
                 />
-                <label for="fileInputBefore" class="upload-zone-label" aria-hidden="true"></label>
                 <div class="upload-zone-content" id="uploadZoneContentBefore">
                   <div class="upload-zone-icon">&#9836;</div>
                   <div class="upload-zone-text">Drop file here</div>
@@ -95,11 +94,10 @@
                 <input
                   type="file"
                   id="fileInputAfter"
-                  accept="audio/*,.mp3,.wav,.aif,.aiff,.flac,.ogg,.m4a,.aac,.opus"
+                  accept="audio/*,.mp3,.wav,.wave,.aif,.aiff,.flac,.ogg,.oga,.m4a,.m4b,.aac,.opus,.caf,.weba,.webm"
                   class="upload-file-input"
                   aria-label="Upload after audio file"
                 />
-                <label for="fileInputAfter" class="upload-zone-label" aria-hidden="true"></label>
                 <div class="upload-zone-content" id="uploadZoneContentAfter">
                   <div class="upload-zone-icon">&#9836;</div>
                   <div class="upload-zone-text">Drop file here</div>
@@ -964,20 +962,40 @@
 
       function updateToggleVisibility() {
         const hasBoth = afterLoaded && beforeLoaded;
-        if (toggleButton)      toggleButton.style.display      = hasBoth ? '' : 'none';
-        if (toggleLabels)      toggleLabels.style.display       = hasBoth ? '' : 'none';
+        if (toggleButton)       toggleButton.style.display       = hasBoth ? '' : 'none';
+        if (toggleLabels)       toggleLabels.style.display       = hasBoth ? '' : 'none';
         if (spectrumModeToggle) spectrumModeToggle.style.display = hasBoth ? '' : 'none';
-        if (diffBtn)           diffBtn.style.display            = hasBoth ? '' : 'none';
-        if (hasBoth) applyMode(afterMode);
+        if (diffBtn)            diffBtn.style.display            = hasBoth ? '' : 'none';
+        if (hasBoth) {
+          applyMode(afterMode);
+        } else if (afterLoaded) {
+          applyMode(true);
+        } else if (beforeLoaded) {
+          applyMode(false);
+        }
       }
 
       function isValidAudio(file) {
-        const ext = file.name.match(/\.([^.]+)$/);
-        return file.type.startsWith('audio/') || (ext && /^(mp3|wav|aif|aiff|flac|ogg|m4a|aac|opus)$/i.test(ext[1]));
+        if (!file) return false;
+        const type = (file.type || '').toLowerCase();
+        const extMatch = (file.name || '').match(/\.([^.]+)$/);
+        const ext = extMatch ? extMatch[1].toLowerCase() : '';
+        const validExts = /^(mp3|wav|wave|aif|aiff|flac|ogg|oga|m4a|m4b|aac|opus|caf|webm|weba|wma)$/i;
+        if (type.startsWith('audio/')) return true;
+        if (type === 'video/mp4' || type === 'video/quicktime' || type === 'video/ogg' || type === 'video/webm' || type === 'application/ogg' || type === 'application/octet-stream') {
+          if (ext && validExts.test(ext)) return true;
+          if (!ext) return true;
+        }
+        if (ext && validExts.test(ext)) return true;
+        if (!type && !ext) return true;
+        return false;
       }
 
       function loadAfterFile(file) {
-        if (!file || !isValidAudio(file)) { if (file) alert('Please upload a supported audio file (MP3, WAV, AIFF, FLAC, OGG, M4A, AAC).'); return; }
+        if (!file || !isValidAudio(file)) {
+          if (file) alert('Please upload a supported audio file (MP3, WAV, AIFF, FLAC, OGG, M4A, AAC).');
+          return;
+        }
         if (afterMode) {
           audioAfter.pause();
           if (progressRAF) { cancelAnimationFrame(progressRAF); progressRAF = null; }
@@ -986,46 +1004,76 @@
         resetBuffers();
         if (afterObjectURL) {
           URL.revokeObjectURL(afterObjectURL);
-          const i = allObjectURLs.indexOf(afterObjectURL); if (i !== -1) allObjectURLs.splice(i, 1);
+          const i = allObjectURLs.indexOf(afterObjectURL);
+          if (i !== -1) allObjectURLs.splice(i, 1);
         }
         afterObjectURL = URL.createObjectURL(file);
         allObjectURLs.push(afterObjectURL);
         afterTrackName = file.name.replace(/\.[^.]+$/, '');
         loudnessCache.after = null;
         uploadZoneAfter.classList.add('buffering');
-        if (afterMode) {
-          progressFill.style.width = '0%'; scrubber.style.left = '0%';
+        if (afterMode || !beforeLoaded) {
+          progressFill.style.width = '0%';
+          scrubber.style.left = '0%';
           if (timeDisplay) timeDisplay.textContent = '0:00 / 0:00';
           nowPlaying.textContent = afterTrackName;
           sourceDisplay.textContent = afterTrackName.length > 22 ? afterTrackName.substring(0, 22) + '\u2026' : afterTrackName;
         }
         playPauseBtn.classList.remove('playing');
         afterLoaded = false;
-        const onReady = () => {
-          audioAfter.removeEventListener('error', onError);
+
+        let readyHandled = false;
+        const handleReady = () => {
+          if (readyHandled) return;
+          readyHandled = true;
+          cleanupListeners();
           afterLoaded = true;
           showLoadedZone(uploadZoneAfter, uploadZoneContentAfter, uploadLoadedContentAfter, uploadFilenameAfter, file.name);
-          audioAfter.currentTime = 0;
+          try { audioAfter.currentTime = 0; } catch (_) {}
           ensureAfterGraph();
           updateToggleVisibility();
-          if (!afterMode) applyMode(true);
-          else if (nowPlaying) nowPlaying.textContent = afterTrackName;
+          if (!afterMode && !beforeLoaded) applyMode(true);
+          else if (afterMode && nowPlaying) nowPlaying.textContent = afterTrackName;
+          if (timeDisplay && audioAfter.duration) {
+            timeDisplay.textContent = `0:00 / ${fmt(audioAfter.duration)}`;
+          }
           if (streamTarget) ensureLoudness();
         };
-        const onError = () => {
-          audioAfter.removeEventListener('canplay', onReady);
-          // detaching a source also fires 'error'; only a live src is a real failure
+
+        const handleError = () => {
+          if (readyHandled) return;
+          readyHandled = true;
+          cleanupListeners();
           if (tearingDown || !audioAfter.getAttribute('src')) return;
           alert('Could not load this audio file. The format may be unsupported by your browser.');
           showUploadZone(uploadZoneAfter, uploadZoneContentAfter, uploadLoadedContentAfter);
         };
-        audioAfter.addEventListener('canplay', onReady, { once: true });
-        audioAfter.addEventListener('error',   onError, { once: true });
+
+        const cleanupListeners = () => {
+          audioAfter.removeEventListener('loadedmetadata', handleReady);
+          audioAfter.removeEventListener('canplay', handleReady);
+          audioAfter.removeEventListener('loadeddata', handleReady);
+          audioAfter.removeEventListener('error', handleError);
+        };
+
+        audioAfter.addEventListener('loadedmetadata', handleReady, { once: true });
+        audioAfter.addEventListener('canplay', handleReady, { once: true });
+        audioAfter.addEventListener('loadeddata', handleReady, { once: true });
+        audioAfter.addEventListener('error', handleError, { once: true });
+
         audioAfter.src = afterObjectURL;
+        try { audioAfter.load(); } catch (_) {}
+
+        if (audioAfter.readyState >= 1) {
+          handleReady();
+        }
       }
 
       function loadBeforeFile(file) {
-        if (!file || !isValidAudio(file)) { if (file) alert('Please upload a supported audio file (MP3, WAV, AIFF, FLAC, OGG, M4A, AAC).'); return; }
+        if (!file || !isValidAudio(file)) {
+          if (file) alert('Please upload a supported audio file (MP3, WAV, AIFF, FLAC, OGG, M4A, AAC).');
+          return;
+        }
         if (!afterMode) {
           audioBefore.pause();
           if (progressRAF) { cancelAnimationFrame(progressRAF); progressRAF = null; }
@@ -1033,7 +1081,8 @@
         }
         if (beforeObjectURL) {
           URL.revokeObjectURL(beforeObjectURL);
-          const i = allObjectURLs.indexOf(beforeObjectURL); if (i !== -1) allObjectURLs.splice(i, 1);
+          const i = allObjectURLs.indexOf(beforeObjectURL);
+          if (i !== -1) allObjectURLs.splice(i, 1);
         }
         beforeObjectURL = URL.createObjectURL(file);
         allObjectURLs.push(beforeObjectURL);
@@ -1041,26 +1090,65 @@
         loudnessCache.before = null;
         uploadZoneBefore.classList.add('buffering');
         beforeLoaded = false;
-        const onReady = () => {
-          audioBefore.removeEventListener('error', onError);
+
+        let readyHandled = false;
+        const handleReady = () => {
+          if (readyHandled) return;
+          readyHandled = true;
+          cleanupListeners();
           beforeLoaded = true;
           showLoadedZone(uploadZoneBefore, uploadZoneContentBefore, uploadLoadedContentBefore, uploadFilenameBefore, file.name);
-          audioBefore.currentTime = 0;
+          try { audioBefore.currentTime = 0; } catch (_) {}
           ensureBeforeGraph();
           updateToggleVisibility();
+          if (!afterLoaded) applyMode(false);
+          else if (!afterMode && nowPlaying) nowPlaying.textContent = beforeTrackName;
+          if (timeDisplay && audioBefore.duration && !afterMode) {
+            timeDisplay.textContent = `0:00 / ${fmt(audioBefore.duration)}`;
+          }
           if (streamTarget) ensureLoudness();
         };
-        const onError = () => {
-          audioBefore.removeEventListener('canplay', onReady);
-          // detaching a source also fires 'error'; only a live src is a real failure
+
+        const handleError = () => {
+          if (readyHandled) return;
+          readyHandled = true;
+          cleanupListeners();
           if (tearingDown || !audioBefore.getAttribute('src')) return;
           alert('Could not load this audio file. The format may be unsupported by your browser.');
           showUploadZone(uploadZoneBefore, uploadZoneContentBefore, uploadLoadedContentBefore);
         };
-        audioBefore.addEventListener('canplay', onReady, { once: true });
-        audioBefore.addEventListener('error',   onError, { once: true });
+
+        const cleanupListeners = () => {
+          audioBefore.removeEventListener('loadedmetadata', handleReady);
+          audioBefore.removeEventListener('canplay', handleReady);
+          audioBefore.removeEventListener('loadeddata', handleReady);
+          audioBefore.removeEventListener('error', handleError);
+        };
+
+        audioBefore.addEventListener('loadedmetadata', handleReady, { once: true });
+        audioBefore.addEventListener('canplay', handleReady, { once: true });
+        audioBefore.addEventListener('loadeddata', handleReady, { once: true });
+        audioBefore.addEventListener('error', handleError, { once: true });
+
         audioBefore.src = beforeObjectURL;
+        try { audioBefore.load(); } catch (_) {}
+
+        if (audioBefore.readyState >= 1) {
+          handleReady();
+        }
       }
+
+      // Fallback click on upload zones
+      uploadZoneAfter.addEventListener('click', (e) => {
+        if (!uploadZoneAfter.classList.contains('loaded') && e.target !== fileInputAfter) {
+          fileInputAfter.click();
+        }
+      });
+      uploadZoneBefore.addEventListener('click', (e) => {
+        if (!uploadZoneBefore.classList.contains('loaded') && e.target !== fileInputBefore) {
+          fileInputBefore.click();
+        }
+      });
 
       // After zone wiring
       fileInputAfter.addEventListener('change', (e) => { const f = e.target.files[0]; if (f) loadAfterFile(f); fileInputAfter.value = ''; });
@@ -1087,7 +1175,6 @@
         playPauseBtn.classList.remove('playing');
         showUploadZone(uploadZoneAfter, uploadZoneContentAfter, uploadLoadedContentAfter);
         updateToggleVisibility();
-        if (beforeLoaded && afterMode) applyMode(false);
       });
       uploadAnotherBtnAfter.addEventListener('click', (e) => { e.stopPropagation(); fileInputAfter.click(); });
 
@@ -1111,13 +1198,20 @@
         beforeLoaded = false; beforeTrackName = '';
         showUploadZone(uploadZoneBefore, uploadZoneContentBefore, uploadLoadedContentBefore);
         updateToggleVisibility();
-        if (!afterMode && afterLoaded) applyMode(true);
       });
       uploadAnotherBtnBefore.addEventListener('click', (e) => { e.stopPropagation(); fileInputBefore.click(); });
 
       // Transport controls
       playPauseBtn.addEventListener('click', async () => {
-        if (!afterLoaded) { fileInputAfter.click(); return; }
+        if (!afterLoaded && !beforeLoaded) {
+          if (fileInputAfter) fileInputAfter.click();
+          return;
+        }
+        if (!afterLoaded && afterMode && beforeLoaded) {
+          applyMode(false);
+        } else if (!beforeLoaded && !afterMode && afterLoaded) {
+          applyMode(true);
+        }
         const active = activeAudio();
         if (!active.paused) {
           active.pause(); inactiveAudio().pause();
@@ -1125,6 +1219,7 @@
           stopVU();
         } else {
           try {
+            if (ctx.state === 'suspended') await ctx.resume();
             if (afterMode) ensureAfterGraph(); else ensureBeforeGraph();
             await active.play();
             startProgress(); startVU();
@@ -1133,12 +1228,15 @@
       });
 
       prevBtn.addEventListener('click', () => {
-        if (!afterLoaded) { fileInputAfter.click(); return; }
+        if (!afterLoaded && !beforeLoaded) return;
         audioAfter.currentTime = 0; audioBefore.currentTime = 0;
         renderProgress();
       });
 
-      nextBtn.addEventListener('click', () => { fileInputAfter.click(); });
+      nextBtn.addEventListener('click', () => {
+        if (!afterMode && beforeLoaded) fileInputBefore.click();
+        else fileInputAfter.click();
+      });
 
       wave.addEventListener('click', (e) => {
         const dur = activeAudio().duration || 0; if (!dur) return;
@@ -1200,6 +1298,7 @@
 
       analyzeBtn.addEventListener('click', () => {
         if (!afterLoaded && !beforeLoaded) { alert('Please load a file first.'); return; }
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
 
         if (afterLoaded && beforeLoaded) {
           // Dual analysis — must create both AudioContexts synchronously here (user gesture)
@@ -1274,6 +1373,7 @@
 
       diffBtn.addEventListener('click', async () => {
         if (!afterLoaded || !beforeLoaded) { alert('Load both an A and a B file to compare them.'); return; }
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
         if (diffRunning) { diffModal.style.display = 'flex'; return; }
         diffRunning = true;
         diffModal.style.display = 'flex';
@@ -1497,7 +1597,8 @@
       }
 
       loudnessMeterBtn.addEventListener('click', () => {
-        if (!afterLoaded) { alert('Please load a file first.'); return; }
+        if (!afterLoaded && !beforeLoaded) { alert('Please load a file first.'); return; }
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
         if (afterLoaded)  ensureAfterGraph();
         if (beforeLoaded) ensureBeforeGraph();
         if (meterTrackNameEl) meterTrackNameEl.textContent = afterMode ? (afterTrackName || 'No file loaded') : (beforeTrackName || 'No file loaded');
