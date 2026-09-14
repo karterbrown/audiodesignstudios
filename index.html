@@ -35,8 +35,8 @@
   <title>Design - Audio Design Studios | Editorial Sound Design & Mixing</title>
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="index.css?v=1789269760" />
-  <link rel="stylesheet" href="editorial.css?v=1789269760" />
+  <link rel="stylesheet" href="index.css?v=1789409629" />
+  <link rel="stylesheet" href="editorial.css?v=1789409629" />
 </head>
 
 <body>
@@ -181,8 +181,20 @@
           <p class="ambient-player-subtitle">Classical performances to accompany your visit</p>
         </div>
         <div class="ambient-player-controls">
-          <button id="ambientPlayPause" class="ambient-play-btn" aria-label="Play/Pause"></button>
-          <button id="ambientSkip" class="ambient-skip-btn" aria-label="Skip to random track">Skip</button>
+          <div class="ambient-transport">
+            <button id="ambientPrev" class="ambient-nav-btn" aria-label="Previous track">&#10094;</button>
+            <button id="ambientPlayPause" class="ambient-play-btn" aria-label="Play/Pause"></button>
+            <button id="ambientNext" class="ambient-nav-btn" aria-label="Next track">&#10095;</button>
+            <button id="ambientShuffle" class="ambient-nav-btn ambient-shuffle-btn" aria-label="Shuffle" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+            </button>
+          </div>
           <div class="ambient-track-info">
             <div id="ambientTrackTitle" class="ambient-track-title">Loading...</div>
             <div class="ambient-progress-container">
@@ -199,6 +211,7 @@
             <input type="range" id="ambientVolume" class="ambient-volume-slider" min="0" max="100" value="70" aria-label="Volume control" />
           </div>
         </div>
+        <div class="ambient-track-list" id="ambientTrackList" aria-label="Track list"></div>
       </div>
     </section>
 
@@ -489,7 +502,7 @@
        ======================================================================== -->
   
   <!-- Content Configuration & Dynamic Loader (Edit text/styles here) -->
-  <script src="content.js?v=1789269760"></script>
+  <script src="content.js?v=1789409629"></script>
 
   <!-- About video mute toggle -->
   <script>
@@ -979,101 +992,209 @@
       {
         title: "Twilight Hours",
         src: "ambientplayer/Twilight Hours.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 1",
+        src: "bachvariations/Var. 1 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 2",
+        src: "bachvariations/Var. 2 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 3",
+        src: "bachvariations/Var. 3 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 4",
+        src: "bachvariations/Var. 4 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 5",
+        src: "bachvariations/Var. 5 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 6",
+        src: "bachvariations/Var. 6 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 7",
+        src: "bachvariations/Var. 7 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 8",
+        src: "bachvariations/Var. 8 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 9",
+        src: "bachvariations/Var. 9 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 10",
+        src: "bachvariations/Var. 10 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 11",
+        src: "bachvariations/Var. 11 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 12",
+        src: "bachvariations/Var. 12 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 13",
+        src: "bachvariations/Var. 13 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 14",
+        src: "bachvariations/Var. 14 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 15",
+        src: "bachvariations/Var. 15 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 16",
+        src: "bachvariations/Var. 16 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 17",
+        src: "bachvariations/Var. 17 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 18",
+        src: "bachvariations/Var. 18 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 19",
+        src: "bachvariations/Var. 19 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 20",
+        src: "bachvariations/Var. 20 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 21",
+        src: "bachvariations/Var. 21 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 22",
+        src: "bachvariations/Var. 22 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 23",
+        src: "bachvariations/Var. 23 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 24",
+        src: "bachvariations/Var. 24 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 25",
+        src: "bachvariations/Var. 25 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 26",
+        src: "bachvariations/Var. 26 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 27",
+        src: "bachvariations/Var. 27 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 28",
+        src: "bachvariations/Var. 28 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 29",
+        src: "bachvariations/Var. 29 (Bach-Goldberg Variations)_MSTR03112026.mp3"
+      },
+      {
+        title: "Bach: Goldberg Variations \u2013 Var. 30",
+        src: "bachvariations/Var. 30 (Bach-Goldberg Variations)_MSTR03112026.mp3"
       }
     ];
 
     let ambientCurrentTrack = Math.floor(Math.random() * ambientPlaylist.length);
     let ambientAudio = null;
     let ambientIsPlaying = false;
-    let playedTracks = []; // Track which songs have been played in current cycle
-    let shuffledPlaylist = []; // Shuffled order for current cycle
-
-    // Shuffle array helper function
-    function shuffleArray(array) {
-      const shuffled = [...array];
-      for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-      }
-      return shuffled;
-    }
-
-    // Initialize shuffled playlist
-    function initShuffledPlaylist() {
-      // Create array of indices [0, 1, 2, 3, 4]
-      const indices = Array.from({ length: ambientPlaylist.length }, (_, i) => i);
-      shuffledPlaylist = shuffleArray(indices);
-      
-      // Make sure the current track is first in the shuffle
-      const currentIndex = shuffledPlaylist.indexOf(ambientCurrentTrack);
-      if (currentIndex !== 0) {
-        [shuffledPlaylist[0], shuffledPlaylist[currentIndex]] = 
-        [shuffledPlaylist[currentIndex], shuffledPlaylist[0]];
-      }
-      playedTracks = [ambientCurrentTrack];
-    }
-
-    // Initialize the shuffled playlist on load
-    initShuffledPlaylist();
-
-    // Get next track from shuffled playlist
-    function getRandomTrack() {
-      // If we've played all tracks in this cycle, create a new shuffle
-      if (playedTracks.length >= ambientPlaylist.length) {
-        const indices = Array.from({ length: ambientPlaylist.length }, (_, i) => i);
-        shuffledPlaylist = shuffleArray(indices);
-        
-        // Ensure first track of new cycle isn't the same as last track of previous cycle
-        if (shuffledPlaylist[0] === ambientCurrentTrack && ambientPlaylist.length > 1) {
-          // Swap with a track from the middle/end of the shuffle for maximum distance
-          const swapIndex = Math.floor(ambientPlaylist.length / 2);
-          [shuffledPlaylist[0], shuffledPlaylist[swapIndex]] = 
-          [shuffledPlaylist[swapIndex], shuffledPlaylist[0]];
-        }
-        
-        playedTracks = [];
-      }
-      
-      // Get the next unplayed track from the shuffled list
-      for (let i = 0; i < shuffledPlaylist.length; i++) {
-        const trackIndex = shuffledPlaylist[i];
-        if (!playedTracks.includes(trackIndex)) {
-          playedTracks.push(trackIndex);
-          return trackIndex;
-        }
-      }
-      
-      // Fallback (shouldn't reach here)
-      return 0;
-    }
+    let ambientShuffle = false;
 
     // Initialize audio element
     function initAmbientPlayer() {
-      ambientAudio = new Audio(ambientPlaylist[ambientCurrentTrack].src);
-      
-      // Update duration when loaded
-      ambientAudio.addEventListener('loadedmetadata', () => {
-        updateDuration();
-      });
-
-      // Update progress as track plays
-      ambientAudio.addEventListener('timeupdate', () => {
-        updateProgress();
-      });
-
-      // Auto-advance to next track when current ends
-      ambientAudio.addEventListener('ended', () => {
-        nextTrack();
-      });
-
-      // Set volume to comfortable level
+      ambientAudio = new Audio();
       ambientAudio.volume = 0.7;
+      ambientAudio.addEventListener('loadedmetadata', updateDuration);
+      ambientAudio.addEventListener('timeupdate', updateProgress);
+      ambientAudio.addEventListener('ended', () => nextTrack(ambientIsPlaying));
+    }
+
+    // Build the clickable track list
+    function renderAmbientTrackList() {
+      const list = document.getElementById('ambientTrackList');
+      ambientPlaylist.forEach((track, index) => {
+        const item = document.createElement('div');
+        item.className = 'ambient-track-item';
+        item.innerHTML =
+          '<span class="ambient-track-item-number">' + (index + 1) + '</span>' +
+          '<span class="ambient-track-item-title">' + track.title + '</span>';
+        item.addEventListener('click', () => loadTrack(index, true));
+        list.appendChild(item);
+      });
+    }
+
+    function setActiveTrackItem(index) {
+      document.querySelectorAll('#ambientTrackList .ambient-track-item').forEach((el, i) => {
+        el.classList.toggle('active', i === index);
+      });
+      const activeEl = document.querySelector('#ambientTrackList .ambient-track-item.active');
+      if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
+    }
+
+    // Load (and optionally play) a track by playlist index
+    function loadTrack(index, autoplay) {
+      if (!ambientAudio) initAmbientPlayer();
+
+      ambientCurrentTrack = ((index % ambientPlaylist.length) + ambientPlaylist.length) % ambientPlaylist.length;
+      const track = ambientPlaylist[ambientCurrentTrack];
+      ambientAudio.src = track.src;
+      document.getElementById('ambientTrackTitle').textContent = track.title;
+      setActiveTrackItem(ambientCurrentTrack);
+      updateProgress();
+
+      if (autoplay) {
+        ambientAudio.play().then(() => {
+          ambientIsPlaying = true;
+          document.getElementById('ambientPlayPause').classList.add('playing');
+        }).catch(() => {});
+      }
+    }
+
+    function nextTrack(autoplay) {
+      loadTrack(getNextTrackIndex(), autoplay);
+    }
+
+    // Picks the next index — random (excluding current) when shuffle is on, sequential otherwise
+    function getNextTrackIndex() {
+      if (ambientShuffle && ambientPlaylist.length > 1) {
+        let index;
+        do {
+          index = Math.floor(Math.random() * ambientPlaylist.length);
+        } while (index === ambientCurrentTrack);
+        return index;
+      }
+      return ambientCurrentTrack + 1;
+    }
+
+    function prevTrack() {
+      loadTrack(ambientCurrentTrack - 1, ambientIsPlaying);
     }
 
     // Play/Pause toggle
     document.getElementById('ambientPlayPause').addEventListener('click', () => {
       if (!ambientAudio) {
-        initAmbientPlayer();
+        loadTrack(ambientCurrentTrack, true);
+        return;
       }
 
       if (ambientIsPlaying) {
@@ -1081,41 +1202,20 @@
         ambientIsPlaying = false;
         document.getElementById('ambientPlayPause').classList.remove('playing');
       } else {
-        ambientAudio.play();
+        ambientAudio.play().catch(() => {});
         ambientIsPlaying = true;
         document.getElementById('ambientPlayPause').classList.add('playing');
       }
     });
 
-    // Next track function (random shuffle)
-    function nextTrack() {
-      ambientCurrentTrack = getRandomTrack();
-      loadTrack();
-      if (ambientIsPlaying) {
-        ambientAudio.play();
-      }
-    }
+    document.getElementById('ambientNext').addEventListener('click', () => nextTrack(true));
+    document.getElementById('ambientPrev').addEventListener('click', prevTrack);
 
-    // Skip button handler
-    document.getElementById('ambientSkip').addEventListener('click', () => {
-      if (!ambientAudio) {
-        initAmbientPlayer();
-      }
-      nextTrack();
+    document.getElementById('ambientShuffle').addEventListener('click', (e) => {
+      ambientShuffle = !ambientShuffle;
+      e.currentTarget.classList.toggle('active', ambientShuffle);
+      e.currentTarget.setAttribute('aria-pressed', String(ambientShuffle));
     });
-
-    // Load track
-    function loadTrack() {
-      if (!ambientAudio) {
-        initAmbientPlayer();
-        return;
-      }
-
-      const track = ambientPlaylist[ambientCurrentTrack];
-      ambientAudio.src = track.src;
-      document.getElementById('ambientTrackTitle').textContent = track.title;
-      updateProgress();
-    }
 
     // Update progress bar and time
     function updateProgress() {
@@ -1160,8 +1260,10 @@
       }
     });
 
-    // Display the random track title on page load
+    // Build the track list and show the starting track without loading audio yet
+    renderAmbientTrackList();
     document.getElementById('ambientTrackTitle').textContent = ambientPlaylist[ambientCurrentTrack].title;
+    setActiveTrackItem(ambientCurrentTrack);
   </script>
 
 </body>
