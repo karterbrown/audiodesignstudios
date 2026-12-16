@@ -25,7 +25,7 @@
   
   <!-- Stylesheets -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Music&display=swap">
-  <link rel="stylesheet" href="./matrix.css?v=1797460730" />
+  <link rel="stylesheet" href="./matrix.css?v=1797461011" />
 </head>
 
 <body>
@@ -96,8 +96,11 @@
       document.fonts.load(`40px "Noto Music"`, PHASES.map((p) => p.chars.join('')).join('')).catch(() => {});
     }
     
-    // Falling speed in rows per frame (raise to speed up, lower to slow down)
+    // Falling speed (raise to speed up, lower to slow down). Divided by SPACING
+    // below so spreading the symbols apart doesn't make them fall faster.
     const FALL_MIN = 0.13, FALL_RANGE = 0.27;
+    // Space between symbols (1 = tight; raise to spread them apart, symbol size stays the same)
+    const SPACING = 1.35;
 
     let columns, rows, drops, charGrid, charAge, brightness, speeds, cycleSpeeds;
     let animationId;
@@ -155,13 +158,14 @@
       canvas.style.left = '0';
       
       // Calculate columns to fill screen width - adapt to screen size
+      // Base cell size per screen width, multiplied by SPACING for breathing room
       let desiredColumnWidth;
       if (window.innerWidth < 600) {
-        desiredColumnWidth = 12; // Dense matrix on phones
+        desiredColumnWidth = 12 * SPACING; // phones
       } else if (window.innerWidth < 1200) {
-        desiredColumnWidth = 18; // Medium density on tablets
+        desiredColumnWidth = 18 * SPACING; // tablets
       } else {
-        desiredColumnWidth = 20; // Slightly larger on big screens for better visibility
+        desiredColumnWidth = 20 * SPACING; // big screens
       }
       
       columns = Math.ceil(canvas.width / desiredColumnWidth);
@@ -171,7 +175,7 @@
       
       if (!drops || !charGrid || drops.length !== columns || charGrid[0].length !== rows) {
         drops = Array(columns).fill(0).map(() => Math.random() * -20);
-        speeds = Array(columns).fill(0).map(() => FALL_MIN + Math.random() * FALL_RANGE);
+        speeds = Array(columns).fill(0).map(() => (FALL_MIN + Math.random() * FALL_RANGE) / SPACING);
         charGrid = Array(columns).fill(null).map(() => Array(rows).fill(null).map(() => randomChar()));
         charAge = Array(columns).fill(null).map(() => Array(rows).fill(null).map(() => Math.random()));
         cycleSpeeds = Array(columns).fill(null).map(() => Array(rows).fill(null).map(() => 0.1 + Math.random() * 0.15));
@@ -206,7 +210,8 @@
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       
       const columnWidth = canvas.width / columns;
-      let fontSize = Math.floor(columnWidth * 1.15); // music glyphs sit small in their em box
+      // Same symbol size as before; the extra cell space becomes gap between symbols
+      let fontSize = Math.floor((columnWidth / SPACING) * 1.15); // music glyphs sit small in their em box
       
       ctx.font = `${fontSize}px ${MUSIC_FONT}`;
       ctx.textAlign = 'center';
@@ -268,7 +273,7 @@
         // Reset column
         if (drops[i] > rows && Math.random() > 0.975) {
           drops[i] = 0;
-          speeds[i] = FALL_MIN + Math.random() * FALL_RANGE;
+          speeds[i] = (FALL_MIN + Math.random() * FALL_RANGE) / SPACING;
         }
       }
       
