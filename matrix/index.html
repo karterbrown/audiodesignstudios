@@ -24,7 +24,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="./matrix.css?v=1797460364" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Music&display=swap">
+  <link rel="stylesheet" href="./matrix.css?v=1797460730" />
 </head>
 
 <body>
@@ -80,19 +81,29 @@
     const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
     terminal.appendChild(canvas);
     
-    // Character sets for each phase (stored as real characters, not indexes)
-    const binaryChars   = Array.from('01');
-    const musicalNotes  = Array.from('♩♪♫♬♭♮♯');
-    const japaneseChars = Array.from('ツシミサケアイウエオカキクコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン');
-    const mathChars     = Array.from('∴∵†‡§¶∞Ω∑∏∫≈≠∂∇√∛∜');
-    const greekChars    = Array.from('αβγδεζηθικλμνξοπρστυφχψωΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ');
-    const currencyChars = Array.from('$€¥£₹₿¢₽₩₪₴₦');
+    // Musical symbol sets, one per phase (edit these to change what falls).
+    // Rendered with the Noto Music font so they look the same on every device.
+    const PHASES = [
+      { name: 'Notes',           chars: Array.from('\u2669\u266A\u266B\u266C') },                                     // ♩ ♪ ♫ ♬
+      { name: 'Note values',     chars: Array.from('\u{1D15D}\u{1D15E}\u{1D15F}\u{1D160}\u{1D161}\u{1D162}') },     // whole, half, quarter, 8th, 16th, 32nd
+      { name: 'Accidentals',     chars: Array.from('\u266D\u266E\u266F\u{1D12A}\u{1D12B}') },                       // ♭ ♮ ♯ double sharp, double flat
+      { name: 'Clefs & signs',   chars: Array.from('\u{1D11E}\u{1D122}\u{1D121}\u{1D10B}\u{1D10C}\u{1D110}') },     // treble, bass, alto clef, segno, coda, fermata
+      { name: 'Rests',           chars: Array.from('\u{1D13B}\u{1D13C}\u{1D13D}\u{1D13E}\u{1D13F}') }                // whole, half, quarter, 8th, 16th rest
+    ];
+    const MUSIC_FONT = '"Noto Music", "Segoe UI Symbol", "Apple Symbols", serif';
+    // Make sure the font is downloaded (canvas text alone doesn't always trigger it)
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load(`40px "Noto Music"`, PHASES.map((p) => p.chars.join('')).join('')).catch(() => {});
+    }
     
+    // Falling speed in rows per frame (raise to speed up, lower to slow down)
+    const FALL_MIN = 0.13, FALL_RANGE = 0.27;
+
     let columns, rows, drops, charGrid, charAge, brightness, speeds, cycleSpeeds;
     let animationId;
     let lastFrameTime = 0;
     const frameInterval = 40;
-    const phaseDurations = [7000, 7000, 7000, 10000, 7000, 7000]; // Binary, Japanese, Math, Musical(8s+2s), Greek, Currency
+    const phaseDurations = PHASES.map(() => 7000); // each phase: 5s pure + 2s blend into the next
     let phaseStartTime = Date.now();
     
     function getCurrentPhase() {
@@ -116,21 +127,21 @@
     
     function randomChar(isLeading = false) {
       const { phase, phaseElapsed } = getCurrentPhase();
-      let charSet = binaryChars;
+      let charSet = PHASES[0].chars;
       
-      const phaseCharSets = [binaryChars, japaneseChars, mathChars, musicalNotes, greekChars, currencyChars];
-      const pureDuration = phase === 3 ? 8000 : 5000;
+      const phaseCharSets = PHASES.map((p) => p.chars);
+      const pureDuration = 5000;
       const transitionDuration = 2000;
       
       if (phaseElapsed < pureDuration) {
         charSet = phaseCharSets[phase];
       } else {
         const transitionProgress = (phaseElapsed - pureDuration) / transitionDuration;
-        const nextPhase = (phase + 1) % 6;
+        const nextPhase = (phase + 1) % PHASES.length;
         charSet = Math.random() < transitionProgress ? phaseCharSets[nextPhase] : phaseCharSets[phase];
       }
       
-      return charSet[Math.floor(Math.random() * charSet.length)] || '0';
+      return charSet[Math.floor(Math.random() * charSet.length)] || '\u266A';
     }
     
     function resize() {
@@ -160,7 +171,7 @@
       
       if (!drops || !charGrid || drops.length !== columns || charGrid[0].length !== rows) {
         drops = Array(columns).fill(0).map(() => Math.random() * -20);
-        speeds = Array(columns).fill(0).map(() => 0.2 + Math.random() * 0.4);
+        speeds = Array(columns).fill(0).map(() => FALL_MIN + Math.random() * FALL_RANGE);
         charGrid = Array(columns).fill(null).map(() => Array(rows).fill(null).map(() => randomChar()));
         charAge = Array(columns).fill(null).map(() => Array(rows).fill(null).map(() => Math.random()));
         cycleSpeeds = Array(columns).fill(null).map(() => Array(rows).fill(null).map(() => 0.1 + Math.random() * 0.15));
@@ -195,9 +206,9 @@
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       
       const columnWidth = canvas.width / columns;
-      let fontSize = Math.floor(columnWidth * 0.85);
+      let fontSize = Math.floor(columnWidth * 1.15); // music glyphs sit small in their em box
       
-      ctx.font = `900 ${fontSize}px Courier New`;
+      ctx.font = `${fontSize}px ${MUSIC_FONT}`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       
@@ -257,7 +268,7 @@
         // Reset column
         if (drops[i] > rows && Math.random() > 0.975) {
           drops[i] = 0;
-          speeds[i] = 0.2 + Math.random() * 0.4;
+          speeds[i] = FALL_MIN + Math.random() * FALL_RANGE;
         }
       }
       
