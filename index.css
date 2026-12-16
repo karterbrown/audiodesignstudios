@@ -166,9 +166,13 @@ blockquote footer {
    4. HIGHLIGHTS SECTION - 3-Column Layout
    ============================================================================= */
 
-/* Highlights 3-Column Hero Section */
-.hero-highlights-3col {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+/* Contact section: headshot + form (album-art column removed).
+   ".hero" is repeated so this beats the base .hero rule, which loads twice
+   (shared.css is imported by both index.css and editorial.css). */
+.hero.hero-highlights-3col {
+  grid-template-columns: auto minmax(0, 520px);
+  justify-content: center;
+  column-gap: clamp(2rem, 6vw, 5rem) !important;
   grid-template-rows: auto auto;
   gap: 2rem 2rem;
   padding-bottom: 2rem;
@@ -702,7 +706,7 @@ blockquote footer {
 
 @media (max-width: 1024px) {
   .hero,
-  .hero-highlights-3col {
+  .hero.hero-highlights-3col {
     grid-template-columns: 1fr;
     text-align: center;
   }
@@ -715,16 +719,6 @@ blockquote footer {
   .hero-center-highlights,
   .hero-right-highlights {
     max-width: 100%;
-  }
-
-  /* Hide album cover on small screens */
-  .hero-right-highlights {
-    display: none;
-  }
-
-  .album-cover-centered {
-    width: 200px;
-    height: 200px;
   }
 
   .headshot-wrapper-portrait {

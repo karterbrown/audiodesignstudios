@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Preview only: keep this draft out of search results until it replaces the live home page -->
+  <meta name="robots" content="noindex" />
+  <title>Audio Design Studios | Sound Design, Original Score &amp; Audio Production</title>
+  <meta name="description" content="Audio Design Studios: sound design, original score and audio production for film, animation and brands." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
+  <link rel="stylesheet" href="redesign.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#work">Skip to the work</a>
+
+  <!-- ======================================================================
+       HEADER
+       ====================================================================== -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Audio Design Studios, back to top">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="12" y="26" width="6" height="12" rx="3"/><rect x="22" y="16" width="6" height="32" rx="3"/>
+        <rect x="32" y="10" width="6" height="44" rx="3"/><rect x="42" y="20" width="6" height="24" rx="3"/>
+        <rect x="52" y="28" width="4" height="8" rx="2"/>
+      </svg>
+      <span>Audio Design Studios</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#score">Score</a>
+      <a href="#mix">Mix</a>
+      <a href="#listen">Listen</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="nav-cta">Start a project</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         HERO - pluckable, audio-reactive strings
+         ==================================================================== -->
+    <section class="hero" id="top">
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="eyebrow mono">Sound design &middot; Original score &middot; Audio production</p>
+        <h1 class="hero-title">Sound you can <em>see</em>.</h1>
+        <p class="hero-lede">Audio Design Studios builds the sound behind film, animation and brands: designed worlds, original scores and finished mixes, led by composer and sound designer Karter&nbsp;Brown.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="heroPlay" type="button">
+            <span class="btn-icon" aria-hidden="true">&#9654;</span>
+            <span>Play the score<span class="hide-sm">: <em>Daughter of the Plains</em></span></span>
+          </button>
+          <a class="btn btn-ghost" href="#work">Watch the work</a>
+        </div>
+        <p class="hero-hint mono" id="heroHint">Move across the strings to play them. Click once to turn their sound on. &#127911; Headphones recommended.</p>
+      </div>
+      <div class="hero-readout mono" aria-hidden="true">
+        <span id="readoutHz">-- Hz</span>
+        <span id="readoutDb">-&infin; dB</span>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         WHAT WE DO - services as a jump row
+         ==================================================================== -->
+    <section class="services" aria-label="Services">
+      <a class="service" href="#work">
+        <span class="service-num mono">01</span>
+        <h2>Sound Design</h2>
+        <p>Foley, atmospheres, SFX and designed worlds for animation, film and brand spots.</p>
+        <span class="service-link mono">See it &rarr;</span>
+      </a>
+      <a class="service" href="#score">
+        <span class="service-num mono">02</span>
+        <h2>Original Score</h2>
+        <p>Themes composed and arranged to picture, from solo piano to full cinematic cues.</p>
+        <span class="service-link mono">Hear it &rarr;</span>
+      </a>
+      <a class="service" href="#mix">
+        <span class="service-num mono">03</span>
+        <h2>Mixing &amp; Mastering</h2>
+        <p>Mixes delivered for streaming, broadcast and theatrical. Hear the before and after below.</p>
+        <span class="service-link mono">Compare &rarr;</span>
+      </a>
+      <a class="service" href="#listen">
+        <span class="service-num mono">04</span>
+        <h2>Music Production</h2>
+        <p>Tracking, arranging and producing original music: retrowave, classical, ambient and beyond.</p>
+        <span class="service-link mono">Listen &rarr;</span>
+      </a>
+    </section>
+
+    <!-- ====================================================================
+         01 WORK - reactive screening room
+         ==================================================================== -->
+    <section class="section" id="work">
+      <header class="section-head">
+        <p class="eyebrow mono">01 / Selected work</p>
+        <h2>Animation &amp; picture</h2>
+        <p>Press play and watch the soundtrack move. The meter under the picture reacts to the audio of each piece in real time.</p>
+      </header>
+
+      <div class="stage" id="stage">
+        <div class="stage-screen">
+          <video id="stageVideo" playsinline controls preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+          <iframe id="stageFrame" title="Video player" hidden allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <canvas class="stage-viz" id="stageViz" aria-hidden="true"></canvas>
+        <div class="stage-meta">
+          <div>
+            <p class="stage-client mono" id="stageClient"></p>
+            <h3 class="stage-title" id="stageTitle"></h3>
+          </div>
+          <ul class="tags" id="stageTags"></ul>
+        </div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter work">
+        <button class="chip is-on" data-filter="all" type="button">All</button>
+        <button class="chip" data-filter="animation" type="button">Animation</button>
+        <button class="chip" data-filter="brand" type="button">Brand</button>
+        <button class="chip" data-filter="reel" type="button">Sound design reel</button>
+      </div>
+      <div class="work-grid" id="workGrid"></div>
+    </section>
+
+    <!-- ====================================================================
+         02 SCORE - Daughter of the Plains, with a wheat field that listens
+         ==================================================================== -->
+    <section class="score" id="score">
+      <div class="score-sky" aria-hidden="true"></div>
+      <div class="score-inner">
+        <figure class="score-poster">
+          <picture>
+            <source media="(min-width:1200px)" srcset="../daughteroftheplains/daughteroftheplains1400.webp">
+            <img src="../daughteroftheplains/daughteroftheplains800.webp" alt="Daughter of the Plains film poster" loading="lazy" width="800" height="800">
+          </picture>
+        </figure>
+        <div class="score-copy">
+          <p class="eyebrow mono">02 / Original score</p>
+          <h2 class="score-title">Daughter of the Plains</h2>
+          <p class="score-tagline">&ldquo;She left for fame. She returned for forgiveness.&rdquo;</p>
+          <p>Original music by Karter G. Brown for Douglas A. Cunningham&rsquo;s film, a recipient of the Montana Big Sky Film Grant. Pick a track and watch the field move with it.</p>
+          <ol class="cue-list" id="cueList"></ol>
+          <dl class="credits mono">
+            <div><dt>Writer &amp; director</dt><dd>Douglas A. Cunningham</dd></div>
+            <div><dt>Producer</dt><dd>Jade Gottfredson</dd></div>
+            <div><dt>Original music</dt><dd>Karter G. Brown</dd></div>
+          </dl>
+        </div>
+      </div>
+      <canvas class="field-canvas" id="fieldCanvas" aria-hidden="true"></canvas>
+    </section>
+
+    <!-- ====================================================================
+         03 MIX - live raw vs. mixed comparison
+         ==================================================================== -->
+    <section class="section" id="mix">
+      <header class="section-head">
+        <p class="eyebrow mono">03 / Hear the difference</p>
+        <h2>Raw &rarr; mixed, in real time</h2>
+        <p>Both versions play in sync. Flip between them while you listen, and the spectrum shows exactly what the mix changed.</p>
+      </header>
+
+      <div class="ab" id="ab">
+        <div class="ab-display">
+          <canvas id="abCanvas" aria-hidden="true"></canvas>
+          <div class="ab-legend mono">
+            <span class="legend-dry">Raw</span>
+            <span class="legend-mix">Mixed</span>
+          </div>
+        </div>
+        <div class="ab-controls">
+          <button class="round-btn" id="abPlay" type="button" aria-label="Play">
+            <span class="icon-play" aria-hidden="true"></span>
+          </button>
+          <div class="ab-switch" role="group" aria-label="Choose what you hear">
+            <button type="button" data-mode="dry" aria-pressed="false">Raw</button>
+            <button type="button" data-mode="mix" aria-pressed="true">Mixed</button>
+          </div>
+          <div class="ab-now">
+            <span class="ab-track" id="abTrack"></span>
+            <div class="bar" id="abBar"><div class="bar-fill"></div></div>
+          </div>
+          <span class="ab-hint mono">Press <kbd>M</kbd> to flip</span>
+        </div>
+        <div class="ab-tracks" id="abTracks" role="group" aria-label="Choose a track"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         04 LISTEN - music catalog with a radial visualizer
+         ==================================================================== -->
+    <section class="section listen" id="listen">
+      <header class="section-head">
+        <p class="eyebrow mono">04 / Listen</p>
+        <h2>Original music</h2>
+        <p>Retrowave, classical, cinematic and ambient: a selection of productions and compositions.</p>
+      </header>
+      <div class="listen-grid">
+        <div class="orb-wrap">
+          <canvas class="orb" id="orbCanvas" aria-hidden="true"></canvas>
+          <button class="orb-btn" id="orbPlay" type="button" aria-label="Play">
+            <span class="icon-play" aria-hidden="true"></span>
+          </button>
+          <p class="orb-title" id="orbTitle">Pick a track</p>
+        </div>
+        <ol class="track-list" id="trackList"></ol>
+      </div>
+      <p class="listen-more"><a href="../compose/" class="mono">Full catalog with the studio players &rarr;</a></p>
+    </section>
+
+    <!-- ====================================================================
+         ABOUT
+         ==================================================================== -->
+    <section class="section about" id="about">
+      <div class="about-media">
+        <video id="aboutVideo" muted loop playsinline preload="none" data-src="../Video/Shed.mov" aria-label="Karter in the studio"></video>
+        <p class="media-credit mono">Video courtesy of Nordling Media</p>
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow mono">About the studio</p>
+        <h2>Karter Brown</h2>
+        <p>Sound designer, composer and music producer with over 10 years of professional work across commercial film, animation, advertising and narrative productions. A lifelong musician who has been recording since age 12, Karter brings creative instinct and technical fluency to every stage, from editorial sound design and full-mix mastering to original scores arranged to picture.</p>
+        <ul class="stats">
+          <li><strong>10+</strong><span>years in professional audio</span></li>
+          <li><strong>Score</strong><span>composed &amp; arranged to picture</span></li>
+          <li><strong>Film &middot; Ads</strong><span>animation, shorts &amp; features</span></li>
+        </ul>
+        <blockquote class="quote">
+          <p>&ldquo;After 50 years in the music business, one tends to think you&rsquo;ve just about heard it all&hellip; But then on rare occasion a Karter Brown comes along. His music is fresh and full of delightful sonic surprises.&rdquo;</p>
+          <footer class="mono">Frank Stearns, Recording Producer &amp; Audio Engineer</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CONTACT
+         ==================================================================== -->
+    <section class="section contact" id="contact">
+      <div class="contact-copy">
+        <p class="eyebrow mono">Start a project</p>
+        <h2>Let&rsquo;s make it sound right.</h2>
+        <p>Planning a campaign, finishing a cut, scoring a film, or need help mid-production? Tell me about it. Available for freelance projects.</p>
+        <a class="contact-email" href="mailto:music@kartergbrown.com">music@kartergbrown.com</a>
+      </div>
+      <form class="contact-form" action="https://formspree.io/f/xjknowjb" method="POST">
+        <label><span class="mono">Name</span><input type="text" name="name" required autocomplete="name" /></label>
+        <label><span class="mono">Email</span><input type="email" name="email" required autocomplete="email" /></label>
+        <label><span class="mono">Project</span><textarea name="message" rows="5" required placeholder="What are you working on, and when do you need it?"></textarea></label>
+        <button type="submit" class="btn btn-primary">Send message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="mono">&copy; <span id="year"></span> Audio Design Studios</p>
+    <nav aria-label="More">
+      <a href="../compose/">Music catalog</a>
+      <a href="../processor/">Processor</a>
+      <a href="../picoanalyzer/">Light show visualizer</a>
+      <a href="https://offworlddepot.com/seller/cdace954-17ca-4f98-8371-7644f9485220" target="_blank" rel="noopener noreferrer">Off World Depot</a>
+    </nav>
+  </footer>
+
+  <!-- ======================================================================
+       NOW-PLAYING DECK - follows the visitor down the page
+       ====================================================================== -->
+  <div class="deck" id="deck" aria-label="Now playing" hidden>
+    <button class="deck-btn" id="deckToggle" type="button" aria-label="Pause">
+      <span class="icon-play" aria-hidden="true"></span>
+    </button>
+    <canvas class="deck-viz" id="deckViz" aria-hidden="true"></canvas>
+    <div class="deck-info">
+      <span class="deck-context mono" id="deckContext"></span>
+      <span class="deck-title" id="deckTitle"></span>
+    </div>
+    <div class="bar deck-bar" id="deckBar"><div class="bar-fill"></div></div>
+    <span class="deck-time mono" id="deckTime">0:00</span>
+    <button class="deck-btn deck-next" id="deckNext" type="button" aria-label="Next track">&#9197;</button>
+  </div>
+
+  <script src="redesign.js"></script>
+</body>
+</html>
