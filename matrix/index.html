@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="./matrix.css?v=1797459955" />
+  <link rel="stylesheet" href="./matrix.css?v=1797460364" />
 </head>
 
 <body>
@@ -181,6 +181,14 @@
         animationId = requestAnimationFrame(draw);
         return;
       }
+
+      // If the window changed size (F11, rotating a phone) and the grid no
+      // longer matches, rebuild it before drawing instead of waiting for a
+      // resize event
+      if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight ||
+          charGrid[0].length !== rows) {
+        resize();
+      }
       
       // Solid black background
       ctx.fillStyle = '#000000';
@@ -236,7 +244,8 @@
             ctx.shadowColor = `rgba(0, ${green}, 0, ${glowIntensity * 0.8})`;
             
             ctx.fillStyle = `rgba(0, ${green}, 0, ${alpha})`;
-            ctx.fillText(charGrid[i][j], x, j * columnWidth + columnWidth / 2);
+            const ch = charGrid[i][j];
+            if (typeof ch === 'string') ctx.fillText(ch, x, j * columnWidth + columnWidth / 2);
             
             // Reset shadow for next character
             ctx.shadowBlur = 0;
