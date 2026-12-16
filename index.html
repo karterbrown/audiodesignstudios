@@ -35,8 +35,17 @@
   <title>Design - Audio Design Studios | Editorial Sound Design & Mixing</title>
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="index.css?v=1789414313" />
-  <link rel="stylesheet" href="editorial.css?v=1789414313" />
+  <link rel="stylesheet" href="index.css?v=1797457481" />
+  <link rel="stylesheet" href="editorial.css?v=1797457481" />
+  <!-- Always open the page at the top (unless a #section link was used) -->
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (!location.hash) {
+      window.addEventListener('load', function () {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      });
+    }
+  </script>
 </head>
 
 <body>
@@ -502,7 +511,7 @@
        ======================================================================== -->
   
   <!-- Content Configuration & Dynamic Loader (Edit text/styles here) -->
-  <script src="content.js?v=1789414313"></script>
+  <script src="content.js?v=1797457481"></script>
 
   <!-- About video mute toggle -->
   <script>
@@ -1147,8 +1156,15 @@
       document.querySelectorAll('#ambientTrackList .ambient-track-item').forEach((el, i) => {
         el.classList.toggle('active', i === index);
       });
-      const activeEl = document.querySelector('#ambientTrackList .ambient-track-item.active');
-      if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
+      // Scroll only inside the track list, never the whole page
+      const list = document.getElementById('ambientTrackList');
+      const activeEl = list.querySelector('.ambient-track-item.active');
+      if (activeEl) {
+        const top = activeEl.offsetTop - list.offsetTop;
+        const bottom = top + activeEl.offsetHeight;
+        if (top < list.scrollTop) list.scrollTop = top;
+        else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+      }
     }
 
     // Load (and optionally play) a track by playlist index
