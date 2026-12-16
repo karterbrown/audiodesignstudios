@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pico Light Show Visualizer</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <script src="https://cdn.jsdelivr.net/npm/@tonejs/midi@2.0.6/build/Midi.js"></script>
   <style>
     /* ── Reset & Base ──────────────────────────────────────────────── */
@@ -333,6 +334,10 @@
     }
     canvas.strip-canvas {
       display: block;
+      /* shrink to fit narrow screens (clicks already account for scaling) */
+      min-width: 0;
+      max-width: calc(100% - 56px);
+      height: auto !important;
       border-radius: 4px;
       background: #111114;
       cursor: crosshair;

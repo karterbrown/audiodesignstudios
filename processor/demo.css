@@ -77,10 +77,16 @@ main {
   
   .playlists-section {
     padding: 1rem 2vw;
+    /* fill the screen instead of growing to content width (was overflowing both edges on phones) */
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
-  
+
   .playlists-container {
     max-width: 100% !important;
+    min-width: 0;
   }
   
   .playlist-card {

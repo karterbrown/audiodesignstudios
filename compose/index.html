@@ -30,13 +30,14 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>Compose - Audio Design Studios</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   
   <!-- Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="./compose.css?v=1797457481" />
+  <link rel="stylesheet" href="./compose.css?v=1797458393" />
   
   <style>
     /* Hidden Tracks Page Specific Styles */
@@ -1914,8 +1915,8 @@
        ======================================================================== -->
 
   <!-- Content Configuration & Dynamic Loader -->
-  <script src="../content.js?v=1797457481"></script>
-  <script src="./compose-players.js?v=1797457481"></script>
+  <script src="../content.js?v=1797458393"></script>
+  <script src="./compose-players.js?v=1797458393"></script>
 
 
 
@@ -2126,15 +2127,10 @@
       }
 
       function designTogglePlay() {
-        const playBtn = document.getElementById('designPlayPauseBtn');
-        if (designIsPlaying) {
+        if (!designAudio.paused) {
           designAudio.pause();
-          designIsPlaying = false;
-          playBtn.classList.remove('playing');
         } else {
           designAudio.play().catch(e => console.warn('Audio play failed:', e));
-          designIsPlaying = true;
-          playBtn.classList.add('playing');
         }
       }
 
@@ -2148,10 +2144,10 @@
         }
       }
 
-      function designNextTrack() {
+      function designNextTrack(forcePlay) {
         designCurrentTrack = (designCurrentTrack + 1) % designTracks.length;
         designLoadTrack(designCurrentTrack);
-        if (designIsPlaying) {
+        if (forcePlay === true || designIsPlaying) {
           designAudio.addEventListener('canplay', () => {
             designAudio.play().catch(e => console.warn('Audio play failed:', e));
           }, { once: true });
@@ -2359,7 +2355,7 @@
       designAudio.addEventListener('timeupdate', designUpdateProgress);
       designAudio.addEventListener('ended', () => {
         designStopProgressLoop();
-        designNextTrack();
+        designNextTrack(true); // keep playing through the list
       });
       
       designAudio.addEventListener('play', () => {
@@ -2382,6 +2378,15 @@
       });
 
       designAudio.addEventListener('pause', designStopProgressLoop);
+
+      // Keep the play button in step with the audio, even when another
+      // player or the lock screen pauses it
+      const designSyncButton = () => {
+        designIsPlaying = !designAudio.paused;
+        document.getElementById('designPlayPauseBtn').classList.toggle('playing', designIsPlaying);
+      };
+      designAudio.addEventListener('play', designSyncButton);
+      designAudio.addEventListener('pause', designSyncButton);
       
       updateDesignVolumeDisplay();
       
@@ -2787,7 +2792,7 @@
 
           ctx.audio.src = url;
           // Wait for the browser to buffer enough data before playing to prevent glitches.
-          // Do NOT call audio.load() explicitly â€” setting src + canplay is the correct pattern.
+          // Do NOT call audio.load() explicitly - setting src + canplay is the correct pattern.
           pendingCanPlay[playerKey] = function onCanPlay() {
             pendingCanPlay[playerKey] = null;
             ctx.audio.play().catch(e => console.warn('play failed', e));
@@ -3117,6 +3122,26 @@
       
       // Expose for track analyzer
       window._baPlayer = baPlayer;
+
+      // ====================================================================
+      // ONE PLAYER AT A TIME - starting any player pauses the others
+      // ====================================================================
+      const playerGroups = [
+        [designAudio],
+        [mainAudio],
+        [allMainAudio],
+        [baPlayer.beforeAudio, baPlayer.afterAudio] // before/after pair counts as one player
+      ];
+      playerGroups.forEach((group) => {
+        group.forEach((audio) => {
+          audio.addEventListener('play', () => {
+            playerGroups.forEach((other) => {
+              if (other === group) return;
+              other.forEach((a) => { if (!a.paused) a.pause(); });
+            });
+          });
+        });
+      });
 
       // Register Before/After Player for mobile audio handling
       trackAudioState('beforeAfter', baPlayer.beforeAudio, baPlayer.audioContext, baPlayer.afterAudio);

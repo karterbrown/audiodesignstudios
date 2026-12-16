@@ -33,10 +33,11 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>Design - Audio Design Studios | Editorial Sound Design & Mixing</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="index.css?v=1797457481" />
-  <link rel="stylesheet" href="editorial.css?v=1797457481" />
+  <link rel="stylesheet" href="index.css?v=1797458393" />
+  <link rel="stylesheet" href="editorial.css?v=1797458393" />
   <!-- Always open the page at the top (unless a #section link was used) -->
   <script>
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -511,7 +512,7 @@
        ======================================================================== -->
   
   <!-- Content Configuration & Dynamic Loader (Edit text/styles here) -->
-  <script src="content.js?v=1797457481"></script>
+  <script src="content.js?v=1797458393"></script>
 
   <!-- About video mute toggle -->
   <script>
@@ -1128,21 +1129,41 @@
     let ambientAudio = null;
     let ambientIsPlaying = false;
     let ambientShuffle = false;
+    let ambientWantsPlay = false;
 
     // Initialize audio element
     function initAmbientPlayer() {
       ambientAudio = new Audio();
-      ambientAudio.volume = 0.7;
+      // Start at whatever the volume slider is set to
+      ambientAudio.volume = document.getElementById('ambientVolume').value / 100;
       ambientAudio.addEventListener('loadedmetadata', updateDuration);
       ambientAudio.addEventListener('timeupdate', updateProgress);
-      ambientAudio.addEventListener('ended', () => nextTrack(ambientIsPlaying));
+      ambientAudio.addEventListener('ended', () => nextTrack(true));
+      // Keep the play button in step with the audio, even when a video pauses it
+      const syncPlayButton = () => {
+        ambientIsPlaying = !ambientAudio.paused;
+        document.getElementById('ambientPlayPause').classList.toggle('playing', ambientIsPlaying);
+      };
+      ambientAudio.addEventListener('play', () => {
+        syncPlayButton();
+        // Music and videos shouldn't play over each other
+        if (typeof pauseAllVideos === 'function') pauseAllVideos();
+      });
+      ambientAudio.addEventListener('pause', syncPlayButton);
+      // If a file fails to load, skip to the next one instead of stalling
+      let failedInARow = 0;
+      ambientAudio.addEventListener('playing', () => { failedInARow = 0; });
+      ambientAudio.addEventListener('error', () => {
+        if (ambientWantsPlay && ++failedInARow < 3) nextTrack(true);
+      });
     }
 
     // Build the clickable track list
     function renderAmbientTrackList() {
       const list = document.getElementById('ambientTrackList');
       ambientPlaylist.forEach((track, index) => {
-        const item = document.createElement('div');
+        const item = document.createElement('button');
+        item.type = 'button';
         item.className = 'ambient-track-item';
         item.innerHTML =
           '<span class="ambient-track-item-number">' + (index + 1) + '</span>' +
@@ -1178,11 +1199,9 @@
       setActiveTrackItem(ambientCurrentTrack);
       updateProgress();
 
+      ambientWantsPlay = !!autoplay;
       if (autoplay) {
-        ambientAudio.play().then(() => {
-          ambientIsPlaying = true;
-          document.getElementById('ambientPlayPause').classList.add('playing');
-        }).catch(() => {});
+        ambientAudio.play().catch(() => {});
       }
     }
 
@@ -1203,7 +1222,7 @@
     }
 
     function prevTrack() {
-      loadTrack(ambientCurrentTrack - 1, ambientIsPlaying);
+      loadTrack(ambientCurrentTrack - 1, !!ambientAudio && !ambientAudio.paused);
     }
 
     // Play/Pause toggle
@@ -1213,14 +1232,12 @@
         return;
       }
 
-      if (ambientIsPlaying) {
+      if (!ambientAudio.paused) {
+        ambientWantsPlay = false;
         ambientAudio.pause();
-        ambientIsPlaying = false;
-        document.getElementById('ambientPlayPause').classList.remove('playing');
       } else {
+        ambientWantsPlay = true;
         ambientAudio.play().catch(() => {});
-        ambientIsPlaying = true;
-        document.getElementById('ambientPlayPause').classList.add('playing');
       }
     });
 
@@ -1258,12 +1275,12 @@
 
     // Make progress bar clickable to seek
     document.querySelector('.ambient-progress-bar').addEventListener('click', (e) => {
-      if (!ambientAudio) return;
-      
+      if (!ambientAudio || !isFinite(ambientAudio.duration)) return;
+
       const bar = e.currentTarget;
       const clickX = e.clientX - bar.getBoundingClientRect().left;
       const width = bar.offsetWidth;
-      const seekTime = (clickX / width) * ambientAudio.duration;
+      const seekTime = Math.max(0, Math.min(1, clickX / width)) * ambientAudio.duration;
       
       ambientAudio.currentTime = seekTime;
     });

@@ -482,6 +482,11 @@ blockquote footer {
   border-radius: 6px;
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease;
+  /* rendered as <button>: reset native button look */
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
 }
 
 .ambient-track-item:hover {

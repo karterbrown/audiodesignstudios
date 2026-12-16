@@ -333,32 +333,58 @@ const inactiveAudio = afterMode ? beforeAudio : afterAudio;
     loadTrack(newIdx);
   });
 
-  volumeKnob.addEventListener('mousedown', (e) => {
+  // Volume knob: drag up/down with mouse or finger; tap to reset to 0 dB
+  const pointerY = (e) => (e.touches ? e.touches[0].clientY : e.clientY);
+
+  function knobStart(e) {
     isDragging = true;
     knobMoved = false;
-    knobStartY = e.clientY;
+    knobStartY = pointerY(e);
     knobStartAngle = knobAngle;
     e.preventDefault();
-  });
+  }
 
-  document.addEventListener('mousemove', (e) => {
+  function knobMove(e) {
     if (!isDragging) return;
-    const deltaY = knobStartY - e.clientY;
+    const deltaY = knobStartY - pointerY(e);
     if (Math.abs(deltaY) > 2) knobMoved = true;
     const newAngle = Math.max(180, Math.min(420, knobStartAngle + deltaY));
     knobAngle = newAngle;
     const normalizedPos = (knobAngle - 180) / 240;
     volumeDb = -40 + normalizedPos * 52;
     updateVolumeDisplay();
-  });
+    if (e.touches) e.preventDefault();
+  }
 
-  document.addEventListener('mouseup', () => {
+  function knobEnd() {
     if (isDragging && !knobMoved) {
       volumeDb = 0;
       knobAngle = 360;
       updateVolumeDisplay();
     }
     isDragging = false;
+  }
+
+  volumeKnob.addEventListener('mousedown', knobStart);
+  volumeKnob.addEventListener('touchstart', knobStart, { passive: false });
+  document.addEventListener('mousemove', knobMove);
+  document.addEventListener('touchmove', knobMove, { passive: false });
+  document.addEventListener('mouseup', knobEnd);
+  document.addEventListener('touchend', knobEnd);
+
+  // Keep the play button in step with the audio, even when something else
+  // (another player, the lock screen) pauses it
+  function syncPlayState() {
+    isPlaying = !beforeAudio.paused || !afterAudio.paused;
+    playPauseBtn.classList.toggle('playing', isPlaying);
+    if (isPlaying) {
+      startProgressLoop();
+      if (!vuMeterRAF) vuMeterRAF = requestAnimationFrame(updateVUMeter);
+    }
+  }
+  [beforeAudio, afterAudio].forEach((a) => {
+    a.addEventListener('play', syncPlayState);
+    a.addEventListener('pause', syncPlayState);
   });
 
   beforeAudio.addEventListener('ended', () => {

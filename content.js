@@ -283,17 +283,11 @@ function initGlassDistortion() {
   // ── Measure header and build ──────────────────────────────────────────────
   function update() {
     const header = document.querySelector('.site-header');
-    if (!header) { console.warn('[glass] .site-header not found'); return; }
+    if (!header) return;
     const rect = header.getBoundingClientRect();
     const W = Math.round(rect.width);
     const H = Math.round(rect.height);
-    console.log(`[glass] building filter ${W}×${H} (dpr=${dpr})`);
-    if (W > 0 && H > 0) {
-      buildFilter(W, H);
-      const bd = getComputedStyle(header).backdropFilter || getComputedStyle(header).webkitBackdropFilter;
-      console.log('[glass] computed backdrop-filter:', bd);
-      console.log('[glass] SVG filter injected:', !!document.getElementById('glass-distortion'));
-    }
+    if (W > 0 && H > 0) buildFilter(W, H);
   }
 
   update();
