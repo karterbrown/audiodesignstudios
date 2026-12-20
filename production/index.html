@@ -1,0 +1,2057 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<!-- ============================================================================
+     PRODUCTION PAGE - Audio Design Studios
+     Mixing, analog processing and music production players
+     ============================================================================ -->
+
+<head>
+  <!-- Meta Information -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Music production, mixing and analog processing by Audio Design Studios. Compare dry and processed mixes and listen to recent productions." />
+  <meta name="keywords" content="music production, mixing, mastering, analog processing, before and after mix, audio portfolio" />
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.audiodesignstudios.com/production/" />
+  <meta property="og:title" content="Production - Audio Design Studios | Mixing & Music Production" />
+  <meta property="og:description" content="Music production, mixing and analog processing. Hear the dry and processed versions side by side." />
+  <meta property="og:image" content="https://www.audiodesignstudios.com/daughteroftheplains/daughteroftheplains1400.webp" />
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Production - Audio Design Studios" />
+  <meta name="twitter:description" content="Mixing, analog processing and music production." />
+  <meta name="twitter:image" content="https://www.audiodesignstudios.com/daughteroftheplains/daughteroftheplains1400.webp" />
+  
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Production - Audio Design Studios</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./production.css?v=1797781963" />
+  
+  <style>
+    /* Hidden Tracks Page Specific Styles */
+    html {
+      background-color: #0f0f0f;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background-color: #0f0f0f;
+      color: #fff;
+    }
+
+    /* Highlights 3-Column Hero Section */
+    .hero-highlights-3col {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      gap: 2rem 2rem;
+      padding-bottom: 2rem;
+    }
+
+    @media (min-width: 1200px) {
+      .hero-highlights-3col {
+        padding-bottom: 3rem;
+      }
+    }
+
+    .hero-left-highlights {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-center-highlights {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 1rem;
+    }
+
+    .hero-center-highlights h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-center-highlights p {
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-right-highlights {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .album-cover-centered,
+    .headshot-wrapper-portrait {
+      width: 240px;
+      height: 240px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .album-cover-centered img,
+    .headshot-wrapper-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 1024px) {
+      .hero,
+      .hero-highlights-3col {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-highlights-3col {
+        grid-template-rows: auto;
+      }
+
+      .hero-left-highlights,
+      .hero-center-highlights,
+      .hero-right-highlights {
+        max-width: 100%;
+      }
+
+      /* Hide album cover on small screens */
+      .hero-right-highlights {
+        display: none;
+      }
+
+      .album-cover-centered {
+        width: 200px;
+        height: 200px;
+      }
+
+      .headshot-wrapper-portrait {
+        width: 200px;
+        height: 200px;
+      }
+    }
+
+    /* Content Container */
+    .content-wrapper {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    /* Player Card */
+    .hidden-player-card {
+      background: 
+        radial-gradient(ellipse at 10% 10%, rgba(26, 32, 38, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 90%, rgba(16, 20, 24, 0.5) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.8) 100%),
+        linear-gradient(145deg, rgba(16, 20, 24, 0.95), rgba(12, 15, 18, 0.98)),
+        repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0, 0, 0, 0.1) 1px, rgba(0, 0, 0, 0.1) 2px),
+        repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(255, 255, 255, 0.01) 3px, rgba(255, 255, 255, 0.01) 4px),
+        linear-gradient(180deg, rgba(18, 22, 26, 0.9), rgba(10, 12, 14, 0.95));
+      border: 1px solid rgba(65, 65, 65, 0.4);
+      border-radius: 2px;
+      padding: 2rem;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 
+        0 12px 40px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(85, 85, 85, 0.2),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.8),
+        inset 3px 0 12px rgba(0, 0, 0, 0.6),
+        inset -3px 0 12px rgba(0, 0, 0, 0.6),
+        inset 0 3px 12px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+    
+    .hidden-player-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        linear-gradient(135deg, rgba(42, 42, 42, 0.08) 0%, transparent 30%, transparent 70%, rgba(35, 35, 35, 0.06) 100%),
+        radial-gradient(circle at 15% 85%, rgba(55, 55, 55, 0.1) 0%, transparent 25%),
+        radial-gradient(circle at 85% 15%, rgba(40, 40, 40, 0.08) 0%, transparent 25%);
+      pointer-events: none;
+      border-radius: 2px;
+    }
+
+    .hidden-player-title {
+      font-size: 1.8rem;
+      color: #e8e8e8;
+      text-align: center;
+      margin: 0 0 1.5rem 0;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+    }
+
+    /* VU Meter Style Toggle */
+    .ba-global-toggle-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding: 1.5rem;
+      background: 
+        linear-gradient(145deg, rgba(15, 15, 15, 0.95), rgba(10, 10, 10, 0.95)),
+        radial-gradient(ellipse at 20% 30%, rgba(30, 30, 30, 0.4) 0%, transparent 40%),
+        radial-gradient(ellipse at 75% 60%, rgba(25, 25, 25, 0.5) 0%, transparent 35%),
+        radial-gradient(ellipse at 50% 80%, rgba(35, 35, 35, 0.3) 0%, transparent 30%),
+        linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 50%, #1a1a1a 100%);
+      border: 3px solid rgba(208, 208, 208, 0.5);
+      border-radius: 8px;
+      box-shadow: 
+        0 0 30px rgba(208, 208, 208, 0.2),
+        inset 0 2px 4px rgba(0, 0, 0, 0.8),
+        inset 0 -2px 4px rgba(35, 35, 35, 0.4),
+        0 8px 20px rgba(0, 0, 0, 0.8);
+      position: relative;
+    }
+    
+    .ba-global-toggle-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 6px;
+      background: 
+        radial-gradient(circle at 15% 20%, rgba(40, 40, 40, 0.4) 0%, transparent 15%),
+        radial-gradient(circle at 85% 15%, rgba(35, 35, 35, 0.5) 0%, transparent 12%),
+        radial-gradient(circle at 40% 70%, rgba(45, 45, 45, 0.35) 0%, transparent 18%),
+        radial-gradient(circle at 70% 85%, rgba(30, 30, 30, 0.45) 0%, transparent 14%),
+        radial-gradient(circle at 30% 45%, rgba(40, 40, 40, 0.3) 0%, transparent 16%),
+        radial-gradient(circle at 60% 30%, rgba(28, 28, 28, 0.4) 0%, transparent 10%),
+        radial-gradient(circle at 25% 80%, rgba(22, 22, 22, 0.35) 0%, transparent 12%),
+        radial-gradient(circle at 90% 50%, rgba(30, 30, 30, 0.5) 0%, transparent 11%);
+      pointer-events: none;
+      opacity: 0.6;
+    }
+    
+    .ba-global-toggle-section::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 6px;
+      background: 
+        radial-gradient(circle at 35% 25%, rgba(50, 50, 50, 0.15) 0%, transparent 8%),
+        radial-gradient(circle at 70% 65%, rgba(42, 42, 42, 0.12) 0%, transparent 7%),
+        radial-gradient(circle at 20% 60%, rgba(55, 55, 55, 0.1) 0%, transparent 9%),
+        linear-gradient(180deg, rgba(208, 208, 208, 0.05) 0%, transparent 100%);
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .ba-meter-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      justify-content: center;
+    }
+    
+    .ba-toggle-labels {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      position: relative;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid rgba(208, 208, 208, 0.3);
+      width: 280px;
+    }
+    
+    .ba-toggle-labels::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(208, 208, 208, 0.2);
+      transform: translateX(-50%);
+    }
+
+    .ba-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    .ba-toggle-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #d0d0d0;
+      transition: opacity 0.3s, font-weight 0.3s;
+      flex: 1;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .ba-toggle-before {
+      opacity: 1;
+    }
+
+    .ba-toggle-after {
+      opacity: 0.6;
+      font-weight: 500;
+    }
+
+    .ba-meter-display {
+      position: relative;
+      width: 280px;
+      height: 155px;
+      background: rgba(0, 0, 0, 0.8);
+      border: 2px solid #d0d0d0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .ba-meter-display::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 6px;
+      background: 
+        radial-gradient(circle at 15% 20%, rgba(40, 40, 40, 0.35) 0%, transparent 2%),
+        radial-gradient(circle at 85% 15%, rgba(35, 35, 35, 0.3) 0%, transparent 1.5%),
+        radial-gradient(circle at 70% 85%, rgba(30, 30, 30, 0.25) 0%, transparent 2.5%),
+        radial-gradient(circle at 30% 90%, rgba(45, 45, 45, 0.33) 0%, transparent 1.8%),
+        radial-gradient(circle at 50% 50%, rgba(40, 40, 40, 0.28) 0%, transparent 2%);
+      pointer-events: none;
+      opacity: 0.6;
+      z-index: 0;
+    }
+    
+    .ba-meter-branding {
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Courier New', monospace;
+      font-size: 0.6rem;
+      font-weight: 600;
+      line-height: 1;
+      color: rgba(160, 160, 160, 0.7);
+      text-shadow: 
+        0 1px 0 rgba(0, 0, 0, 0.9),
+        0 0 4px rgba(208, 208, 208, 0.2);
+      text-align: center;
+      letter-spacing: 2.5px;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.8;
+      white-space: nowrap;
+    }
+
+    /* VU Meter Scale */
+    .ba-meter-scale {
+      position: absolute;
+      top: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 80px;
+    }
+
+    /* Minus sign on left */
+    .ba-meter-scale::before {
+      content: '−';
+      position: absolute;
+      left: -10px;
+      top: 20px;
+      font-size: 14px;
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      color: #d0d0d0;
+      text-shadow: 0 0 4px rgba(208, 208, 208, 0.8);
+    }
+
+    /* Plus sign on right */
+    .ba-meter-scale::after {
+      content: '+';
+      position: absolute;
+      right: -10px;
+      top: 20px;
+      font-size: 14px;
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      color: #ff0000;
+      text-shadow: 0 0 4px rgba(255, 0, 0, 0.8);
+    }
+
+    /* Main VU line (green until 0, then red) - curved arc */
+    .ba-meter-vu-line {
+      position: absolute;
+      top: 30px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(to right, 
+        #d0d0d0 0%, 
+        #d0d0d0 76.9%, 
+        #ff0000 76.9%, 
+        #ff0000 100%);
+      box-shadow: 0 0 6px rgba(208, 208, 208, 0.5);
+      border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+      transform: translateY(-10px);
+    }
+
+    /* Top VU numbers and ticks */
+    .ba-meter-tick {
+      position: absolute;
+      top: 30px;
+      height: 7px;
+      width: 2px;
+      background: #333;
+      transform-origin: bottom center;
+    }
+
+    .ba-meter-tick.small {
+      height: 4px;
+      width: 1.5px;
+    }
+
+    .ba-meter-label {
+      position: absolute;
+      top: 5px;
+      font-size: 10px;
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+      color: #d0d0d0;
+      text-shadow: 0 0 3px rgba(208, 208, 208, 0.6);
+      transform: translateX(-50%);
+    }
+
+    .ba-meter-label.red {
+      color: #ff0000;
+      text-shadow: 0 0 3px rgba(255, 0, 0, 0.6);
+    }
+
+    /* Bottom percentage line - curved arc */
+    .ba-meter-percent-line {
+      position: absolute;
+      top: 40px;
+      left: 0;
+      width: 76.9%;
+      height: 2px;
+      background: #d0d0d0;
+      box-shadow: 0 0 4px rgba(208, 208, 208, 0.4);
+      border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+      transform: translateY(-7px);
+    }
+
+    .ba-meter-percent-tick {
+      position: absolute;
+      top: 40px;
+      height: 5px;
+      width: 1.5px;
+      background: #333;
+      transform-origin: bottom center;
+    }
+
+    .ba-meter-percent-label {
+      position: absolute;
+      top: 48px;
+      font-size: 8px;
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+      color: #d0d0d0;
+      text-shadow: 0 0 2px rgba(208, 208, 208, 0.6);
+      transform: translateX(-50%);
+    }
+
+    .ba-meter-needle {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      width: 3px;
+      height: 120px;
+      background: linear-gradient(to top, #d0d0d0, rgba(208, 208, 208, 0.3));
+      transform-origin: bottom center;
+      transform: translateX(-50%) rotate(-35deg);
+      will-change: transform;
+      transition: none;
+      box-shadow: 0 0 10px rgba(208, 208, 208, 0.6);
+    }
+
+    /* Equipment Style Button */
+    .ba-toggle-button {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+      border: 2px solid #333;
+      border-radius: 4px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s;
+      box-shadow: 
+        inset 0 -2px 4px rgba(0, 0, 0, 0.5),
+        0 2px 4px rgba(208, 208, 208, 0.2);
+      font-size: 11px;
+      font-weight: 600;
+      color: #666;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 0.5px;
+    }
+
+    .ba-toggle-button::after {
+      content: 'BYP';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+    }
+
+    .ba-toggle-button:hover {
+      border-color: #d0d0d0;
+      box-shadow: 
+        inset 0 -2px 4px rgba(0, 0, 0, 0.5),
+        0 2px 8px rgba(208, 208, 208, 0.4);
+    }
+
+    .ba-toggle-button:not(.active):hover {
+      border-color: #333;
+      box-shadow: 
+        inset 0 -2px 4px rgba(0, 0, 0, 0.5),
+        0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .ba-toggle-button:active {
+      transform: translateY(1px);
+      box-shadow: 
+        inset 0 2px 4px rgba(0, 0, 0, 0.8),
+        0 1px 2px rgba(208, 208, 208, 0.1);
+    }
+
+    .ba-toggle-button.active {
+      background: linear-gradient(145deg, #0a0a0a, #000);
+      border-color: #d0d0d0;
+      box-shadow: 
+        inset 0 3px 6px rgba(0, 0, 0, 0.8),
+        0 0 15px rgba(208, 208, 208, 0.3);
+      color: #d0d0d0;
+    }
+
+    .ba-toggle-button.active::after {
+      content: 'IN';
+    }
+
+    .ba-toggle-button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 12px;
+      background: #222;
+      border-radius: 2px;
+      transition: all 0.15s;
+      opacity: 0;
+    }
+
+    .ba-toggle-button.active::before {
+      background: #d0d0d0;
+      box-shadow: 0 0 10px rgba(208, 208, 208, 0.8);
+      opacity: 0;
+    }
+
+    .ba-bypass-label {
+      font-size: 0.75rem;
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-top: 0.5rem;
+      text-align: center;
+      transition: all 0.15s;
+      color: #f00;
+      text-shadow: 0 0 8px rgba(255, 0, 0, 0.8), 0 0 4px rgba(255, 0, 0, 1);
+      text-transform: uppercase;
+    }
+
+    .ba-bypass-label.active {
+      color: #d0d0d0;
+      text-shadow: 0 0 8px rgba(208, 208, 208, 0.8), 0 0 4px rgba(208, 208, 208, 1);
+    }
+
+    /* Volume Knob (API/CAPI 500 series style) */
+    .ba-volume-control {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0rem;
+      margin-top: -12px;
+      width: 100px;
+      flex: 0 0 100px;
+    }
+
+    #baVolumeValue {
+      width: 100%;
+      text-align: center;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ba-volume-knob-container {
+      position: relative;
+      width: 85px;
+      height: 85px;
+    }
+
+    .ba-volume-meter-arc {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 115px;
+      height: 115px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-image: conic-gradient(
+        from 180deg,
+        transparent 0deg,
+        rgba(208, 208, 208, 0.6) 0deg,
+        rgba(208, 208, 208, 0.8) 120deg,
+        rgba(208, 208, 208, 0.6) 240deg,
+        transparent 240deg
+      ) 1;
+      clip-path: polygon(
+        0% 0%,
+        100% 0%,
+        100% 100%,
+        50% 100%,
+        50% 90%,
+        10% 90%,
+        10% 10%,
+        90% 10%,
+        90% 90%,
+        50% 90%,
+        50% 100%,
+        0% 100%
+      );
+      pointer-events: none;
+    }
+
+    .ba-volume-meter-arc::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: 
+        conic-gradient(
+          from 180deg,
+          transparent 0deg,
+          rgba(208, 208, 208, 0.3) 0.5deg,
+          transparent 1deg,
+          transparent 119deg,
+          rgba(208, 208, 208, 0.5) 119.5deg,
+          transparent 120.5deg,
+          transparent 239deg,
+          rgba(208, 208, 208, 0.3) 239.5deg,
+          transparent 240.5deg
+        );
+      mask-image: radial-gradient(
+        circle,
+        transparent 49px,
+        black 49px,
+        black 57px,
+        transparent 57px
+      );
+      -webkit-mask-image: radial-gradient(
+        circle,
+        transparent 49px,
+        black 49px,
+        black 57px,
+        transparent 57px
+      );
+    }
+
+    .ba-volume-arc {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 2px solid rgba(208, 208, 208, 0.7);
+      clip-path: polygon(
+        0% 0%,
+        100% 0%,
+        100% 100%,
+        50% 100%,
+        50% 90%,
+        10% 90%,
+        10% 10%,
+        90% 10%,
+        90% 90%,
+        50% 90%,
+        50% 100%,
+        0% 100%
+      );
+      mask-image: conic-gradient(
+        from 180deg,
+        black 0deg,
+        black 240deg,
+        transparent 240deg,
+        transparent 360deg
+      );
+      -webkit-mask-image: conic-gradient(
+        from 180deg,
+        black 0deg,
+        black 240deg,
+        transparent 240deg,
+        transparent 360deg
+      );
+      pointer-events: none;
+      box-shadow: 0 0 4px rgba(208, 208, 208, 0.5);
+    }
+
+    .ba-volume-tick {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 2px;
+      height: 8px;
+      background: rgba(208, 208, 208, 0.8);
+      transform-origin: center 43px;
+      pointer-events: none;
+    }
+
+    .ba-volume-tick:nth-child(1) {
+      transform: translate(-50%, -43px) rotate(180deg);
+    }
+
+    .ba-volume-tick:nth-child(2) {
+      transform: translate(-50%, -43px) rotate(360deg);
+    }
+
+    .ba-volume-tick:nth-child(3) {
+      transform: translate(-50%, -43px) rotate(420deg);
+    }
+
+    .ba-volume-db-label {
+      position: absolute;
+      font-size: 0.6rem;
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+      color: rgba(208, 208, 208, 0.9);
+      transform-origin: center;
+      pointer-events: none;
+      text-shadow: 0 0 4px rgba(208, 208, 208, 0.5);
+    }
+
+    .ba-volume-db-label:nth-child(4) {
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, 50px) rotate(0deg);
+    }
+
+    .ba-volume-db-label:nth-child(5) {
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -58px) rotate(0deg);
+    }
+
+    .ba-volume-db-label:nth-child(6) {
+      top: 50%;
+      left: 50%;
+      transform: translate(28px, -36px) rotate(0deg);
+    }
+
+    .ba-volume-knob {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 57px;
+      height: 57px;
+      border-radius: 50%;
+      transform-origin: 50% 50%;
+      /* knurled grip band around the rim */
+      background:
+        repeating-conic-gradient(
+          from 0deg,
+          rgba(208, 208, 208, 0.30) 0deg 3deg,
+          rgba(0, 0, 0, 0) 3deg 9deg
+        ),
+        linear-gradient(180deg, #2a2c2e, #131415);
+      border: 1px solid rgba(0, 0, 0, 0.7);
+      box-shadow:
+        0 0 0 1px rgba(208, 208, 208, 0.16),
+        0 3px 9px rgba(0, 0, 0, 0.55);
+      cursor: grab;
+      transition: box-shadow 0.15s ease;
+      will-change: transform;
+      touch-action: none;
+    }
+
+    .ba-volume-knob:active {
+      cursor: grabbing;
+      box-shadow:
+        0 0 0 1px rgba(208, 208, 208, 0.5),
+        0 0 14px rgba(208, 208, 208, 0.3),
+        0 3px 9px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Tapered luminous pointer */
+    .ba-volume-knob::before {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      width: 9px;
+      height: 13px;
+      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+      background: linear-gradient(to bottom, #f2f2f2, rgba(208, 208, 208, 0.55));
+      filter: drop-shadow(0 0 5px rgba(208, 208, 208, 0.85));
+    }
+
+    /* Smooth inner face covering the grip band */
+    .ba-volume-knob::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 36% 26%, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 60%),
+        linear-gradient(160deg, #33363a, #0f1011);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.12),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Now Playing Display */
+    .now-playing-info {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #d0d0d0;
+      margin-bottom: 1rem;
+      min-height: 1.5rem;
+      font-weight: 500;
+    }
+
+    /* Progress Bar */
+    .main-player-progress {
+      position: relative;
+      height: 8px;
+      background: rgba(208, 208, 208, 0.2);
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+      cursor: pointer;
+      overflow: visible;
+      transition: none;
+    }
+
+    .main-player-progress:hover {
+      transform: none;
+      height: 8px;
+    }
+
+    .main-player-progress-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #d0d0d0, #b8b8b8);
+      border-radius: 4px;
+      transition: width 0.1s linear;
+      box-shadow: 0 0 10px rgba(208, 208, 208, 0.6);
+    }
+
+    .main-player-scrubber {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%) translateX(-50%);
+      width: 2px;
+      height: 300%;
+      background: linear-gradient(to bottom, 
+        rgba(208, 208, 208, 0.2), 
+        rgba(208, 208, 208, 0.8),
+        #d0d0d0, 
+        #d0d0d0, 
+        rgba(208, 208, 208, 0.8),
+        rgba(208, 208, 208, 0.2));
+      border-radius: 1px;
+      box-shadow: 0 0 15px rgba(208, 208, 208, 1),
+                  0 0 25px rgba(208, 208, 208, 0.5);
+      transition: left 0.2s ease-out;
+      pointer-events: none;
+      border: none;
+    }
+
+    /* Transport Controls */
+    .playlist-player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .control-btn {
+      background: linear-gradient(135deg, rgba(208, 208, 208, 0.15), rgba(208, 208, 208, 0.08));
+      border: 1.5px solid rgba(208, 208, 208, 0.3);
+      color: #d0d0d0;
+      padding: 0.75rem 1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 0;
+      min-width: 48px;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      line-height: 1;
+      text-align: center;
+      position: relative;
+    }
+
+    .control-btn:hover {
+      background: linear-gradient(135deg, rgba(208, 208, 208, 0.25), rgba(208, 208, 208, 0.15));
+      border-color: rgba(208, 208, 208, 0.5);
+      box-shadow: 0 4px 12px rgba(208, 208, 208, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .control-btn:active {
+      transform: translateY(0) scale(0.95);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .control-btn:focus-visible {
+      outline: 3px solid rgba(208, 208, 208, 0.4);
+      outline-offset: 2px;
+    }
+
+    .control-btn-play {
+      padding: 0.85rem 1.15rem;
+      font-size: 1.25rem;
+      min-width: 56px;
+      min-height: 56px;
+      background: linear-gradient(135deg, rgba(208, 208, 208, 0.25), rgba(208, 208, 208, 0.15));
+    }
+
+    /* Previous/Back icon - two triangles pointing left */
+    .control-btn[aria-label*="beginning"]::before,
+    .control-btn[aria-label*="Back"]::before {
+      content: '';
+      width: 0;
+      height: 0;
+      border-right: 8px solid currentColor;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+    }
+
+    .control-btn[aria-label*="beginning"]::after,
+    .control-btn[aria-label*="Back"]::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-right: 8px solid currentColor;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      margin-left: -2px;
+    }
+
+    /* Play icon - triangle pointing right */
+    .control-btn[aria-label*="Play"]::before {
+      content: '';
+      width: 0;
+      height: 0;
+      border-left: 10px solid currentColor;
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent;
+      margin-left: 2px;
+    }
+
+    /* Pause icon - two vertical bars - THIS MUST COME AFTER PLAY ICON */
+    .control-btn[aria-label*="Play"].playing::before {
+      content: '' !important;
+      position: absolute !important;
+      left: 50% !important;
+      transform: translateX(-4.5px) !important;
+      width: 3px !important;
+      height: 14px !important;
+      background: currentColor !important;
+      box-shadow: 6px 0 0 currentColor !important;
+      border: 0 !important;
+      border-left: 0 !important;
+      border-top: 0 !important;
+      border-bottom: 0 !important;
+      border-right: 0 !important;
+      margin-left: 0 !important;
+      margin-top: 0 !important;
+      margin-right: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    /* Next/Forward icon - two triangles pointing right */
+    .control-btn[aria-label*="Next"]::before {
+      content: '';
+      width: 0;
+      height: 0;
+      border-left: 8px solid currentColor;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+    }
+
+    .control-btn[aria-label*="Next"]::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-left: 8px solid currentColor;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      margin-left: -2px;
+    }
+
+    /* Power Button */
+    .power-button-container {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .power-button {
+      width: 42px;
+      height: 42px;
+      border: 3px solid #333;
+      border-radius: 4px;
+      background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+      box-shadow: 
+        inset 0 -2px 4px rgba(0, 0, 0, 0.5),
+        0 2px 8px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      transition: all 0.15s;
+      position: relative;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #d0d0d0;
+      font-size: 0.5rem;
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 8px rgba(208, 208, 208, 0.8), 0 0 4px rgba(208, 208, 208, 1);
+    }
+
+    .power-button:hover {
+      border-color: #d0d0d0;
+      box-shadow: 
+        inset 0 -2px 4px rgba(0, 0, 0, 0.5),
+        0 2px 8px rgba(208, 208, 208, 0.4);
+    }
+
+    .power-button:active {
+      transform: translateY(1px);
+      box-shadow: 
+        inset 0 2px 4px rgba(0, 0, 0, 0.8),
+        0 1px 2px rgba(208, 208, 208, 0.1);
+    }
+
+    /* Track List */
+    .track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+    }
+
+    .track-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .track-list::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 3px;
+    }
+
+    .track-list::-webkit-scrollbar-thumb {
+      background: rgba(208, 208, 208, 0.3);
+      border-radius: 3px;
+    }
+
+    .track-list::-webkit-scrollbar-thumb:hover {
+      background: rgba(208, 208, 208, 0.5);
+    }
+
+    .track-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 0.75rem;
+      background: rgba(208, 208, 208, 0.1);
+      border: 1px solid rgba(208, 208, 208, 0.4);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .track-item:hover {
+      background: rgba(208, 208, 208, 0.15);
+      border-color: rgba(208, 208, 208, 0.5);
+    }
+
+    .track-item.active {
+      background: rgba(208, 208, 208, 0.2);
+      border-color: rgba(208, 208, 208, 0.7);
+    }
+
+    .track-item-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      grid-column: 1 / 2;
+    }
+
+    .track-item-number {
+      font-weight: 600;
+      color: #e8e8e8;
+      min-width: 1.5rem;
+    }
+
+    .track-item-title {
+      color: #e8e8e8;
+      font-size: 0.95rem;
+    }
+
+    .track-item-progress-wrap,
+    .track-item-progress-wrap:hover,
+    .track-item-progress-fill,
+    .track-item-scrubber,
+    .track-item-play-btn,
+    .ba-volume-value {
+      display: none;
+    }
+
+    .track-item-time {
+      font-size: 0.85rem;
+      color: rgba(232, 232, 232, 0.8);
+      font-family: 'Courier New', monospace;
+      grid-column: 3 / 4;
+    }
+
+    /* Home Link */
+    .home-link {
+      display: block;
+      text-align: center;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(208, 208, 208, 0.2);
+      color: #d0d0d0;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: opacity 0.3s;
+    }
+
+    .home-link:hover {
+      opacity: 0.7;
+    }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+
+    .contact-button {
+      display: inline-block;
+      padding: 1rem 2rem;
+      background: rgba(208, 208, 208, 0.1);
+      border: 2px solid #d0d0d0;
+      border-radius: 4px;
+      color: #d0d0d0;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .contact-button:hover {
+      background: rgba(208, 208, 208, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .content-wrapper {
+        padding: 1rem;
+      }
+
+      .hidden-player-card {
+        padding: 1.5rem;
+      }
+
+      .track-item {
+        grid-template-columns: auto 1fr;
+        gap: 0.5rem;
+      }
+
+      .track-item-progress-wrap {
+        grid-column: 1 / 3;
+        grid-row: 2 / 3;
+      }
+
+      .track-item-time {
+        grid-column: 1 / 3;
+        grid-row: 3 / 4;
+        font-size: 0.75rem;
+      }
+    }
+
+    /* ==========================================================================
+       LIGHT MODE STYLES - Hidden Tracks Page
+       ========================================================================== */
+
+  </style>
+</head>
+
+<body>
+  <!-- ========================================================================
+       SITE HEADER - Navigation
+       ======================================================================== -->
+  <header class="site-header">
+    <a href="../" class="logo">Audio Design Studios</a>
+    <nav class="nav">
+      <a href="../">Design</a>
+      <a href="../compose/">Compose</a>
+      <a href="../production/">Production</a>
+      <a href="../#contact" class="special-link">Contact</a>
+    </nav>
+  </header>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       PAGE SECTION ORDER MAP
+       ═══════════════════════════════════════════════════════════════════════
+       
+       This page contains the following sections in this order:
+       To reorder: Cut & paste the entire section block below
+       
+       1. [#design]               PRODUCTION - "Listen to Karter's Music" banner
+       2. (playlists)             Analog Processing (Dry/Wet) + Productions players
+       3. [#footer]               Site Footer with Contact Info
+       
+       TIP: Each section starts with a comment matching the name above.
+            Use your editor's search (Cmd/Ctrl+F) to jump to any section.
+            Example: Search for "DESIGN" to find that section.
+       
+       NOTE: Scripts for the audio players appear after the players.
+       ═══════════════════════════════════════════════════════════════════════ -->
+
+  <!-- ========================================================================
+       PRODUCTION - Mixing & Productions
+       ======================================================================== -->
+  <section id="design" class="env-image env-design">
+    <h1 class="banner-title">Listen to Karter's Music</h1>
+  </section>
+
+  <!-- Audio Players: Design + Analog Processing -->
+  <section class="playlists-section">
+    <div class="playlists-container design-analog-container">
+    <div class="hidden-player-card">
+      <h2 class="hidden-player-title">Analog Processing</h2>
+      <!-- Dry/Wet Toggle + Volume -->
+      <div class="ba-global-toggle-section">
+        <!-- Power Button -->
+        <div class="power-button-container">
+          <button class="info-button" aria-label="Player info">INFO</button>
+          <a href="../" class="power-button" aria-label="Power - Return to Design">POWER</a>
+        </div>
+        
+        <div class="ba-meter-container">
+          <div class="ba-toggle-labels">
+            <span class="ba-toggle-label ba-toggle-before">Dry</span>
+            <span class="ba-toggle-label ba-toggle-after">Wet</span>
+          </div>
+        </div>
+        <div class="ba-controls-row">
+          <div style="display: flex; flex-direction: column; align-items: center;">
+            <button class="ba-toggle-button" id="baToggleButton" aria-label="Toggle Before/After"></button>
+            <div class="ba-bypass-label" id="baBypassLabel">Bypass</div>
+          </div>
+          <div class="ba-volume-control">
+            <div class="ba-volume-knob-container">
+              <div class="ba-volume-tick"></div>
+              <div class="ba-volume-tick"></div>
+              <div class="ba-volume-tick"></div>
+              <div class="ba-volume-db-label">-40</div>
+              <div class="ba-volume-db-label">0</div>
+              <div class="ba-volume-db-label">+12</div>
+              <div class="ba-volume-knob" id="baVolumeKnob" aria-label="Volume Control"></div>
+              <div class="ba-volume-arc"></div>
+            </div>
+            <div class="ba-volume-value" id="baVolumeValue">0 dB</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Now Playing Display -->
+      <div id="baNowPlaying" class="now-playing-info">No track playing</div>
+
+      <!-- Progress Bar -->
+      <div id="baWave" class="main-player-progress" aria-hidden="true"></div>
+
+      <!-- Transport Controls -->
+      <div class="playlist-player-controls">
+        <button id="baPrevBtn" class="control-btn" aria-label="Back to beginning"></button>
+        <button id="baPlayPauseBtn" class="control-btn control-btn-play" aria-label="Play/Pause"></button>
+        <button id="baNextBtn" class="control-btn" aria-label="Next track"></button>
+        <button class="control-btn-analyze" id="baAnalyzeBtn" aria-label="Analyze current track">ANALYZE</button>
+      </div>
+
+      <!-- Track List -->
+      <div class="track-list" id="baPlaylistTracks">
+        <!-- Tracks will be injected via JavaScript -->
+      </div>
+    </div>
+
+    <div class="design-player-card">
+      <h2 class="design-player-title">Productions</h2>
+      
+      <!-- Module: Volume Control -->
+      <div class="design-meter-section">
+        <!-- Power Button -->
+        <div class="power-button-container">
+          <button class="info-button" aria-label="Player info">INFO</button>
+          <a href="../" class="power-button" aria-label="Power - Return to Design">POWER</a>
+        </div>
+        
+        <div class="design-controls-row">
+          <div class="design-volume-control">
+            <div class="design-volume-knob-container">
+              <div class="design-volume-tick"></div>
+              <div class="design-volume-tick"></div>
+              <div class="design-volume-tick"></div>
+              <div class="design-volume-db-label">-40</div>
+              <div class="design-volume-db-label">0</div>
+              <div class="design-volume-db-label">+12</div>
+              <div class="design-volume-knob" id="designVolumeKnob" aria-label="Volume Control"></div>
+              <div class="design-volume-arc"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Track Controls -->
+      <!-- Now Playing Display -->
+      <div id="designNowPlaying" class="now-playing-info">No track playing</div>
+
+      <!-- Progress Bar -->
+      <div id="designMainWave" class="main-player-progress" aria-hidden="true"></div>
+
+      <!-- Transport Controls -->
+      <div class="playlist-player-controls">
+        <button id="designPrevBtn" class="control-btn" aria-label="Back to beginning"></button>
+        <button id="designPlayPauseBtn" class="control-btn control-btn-play" aria-label="Play/Pause"></button>
+        <button id="designNextBtn" class="control-btn" aria-label="Next track"></button>
+        <button class="control-btn-analyze" id="designAnalyzeBtn" aria-label="Analyze current track">ANALYZE</button>
+      </div>
+
+      <!-- Track List -->
+      <div class="track-list" id="designPlaylistTracks">
+        <!-- Tracks will be injected via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SCRIPTS (Productions + Analog Processing players)
+       ======================================================================== -->
+
+  <!-- Content Configuration & Dynamic Loader -->
+  <script src="../content.js?v=1797781963"></script>
+  <script src="./production-players.js?v=1797781963"></script>
+
+
+
+  <!-- Combined Audio Players Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let activeDrag = null;
+
+      // ====================================================================
+      // PLAYER INFO MODAL
+      // ====================================================================
+      const infoOverlay = document.getElementById('playerInfoOverlay');
+      const infoClose = document.getElementById('playerInfoClose');
+
+      function openInfoModal() {
+        infoOverlay.classList.add('open');
+        infoOverlay.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeInfoModal() {
+        infoOverlay.classList.remove('open');
+        infoOverlay.setAttribute('aria-hidden', 'true');
+      }
+
+      document.querySelectorAll('.info-button').forEach(btn => {
+        btn.addEventListener('click', openInfoModal);
+      });
+
+      infoClose.addEventListener('click', closeInfoModal);
+
+      infoOverlay.addEventListener('click', (e) => {
+        if (e.target === infoOverlay) closeInfoModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && infoOverlay.classList.contains('open')) closeInfoModal();
+      });
+      // ====================================================================
+      // MOBILE AUDIO PLAYBACK MANAGER - Handles screen lock & interruptions
+      // ====================================================================
+      const audioStates = {
+        design: { wasPlaying: false, audio: null, context: null },
+        beforeAfter: { wasPlaying: false, audio: null, context: null, audioB: null },
+        ai: { wasPlaying: false, audio: null, context: null, audioB: null }
+      };
+
+      // Resume audio contexts and playback after screen lock/interruption
+      function resumeAllAudio() {
+        Object.entries(audioStates).forEach(([key, state]) => {
+          if (state.context && state.context.state === 'suspended') {
+            state.context.resume().catch(e => console.warn(`Failed to resume ${key} context:`, e));
+          }
+          
+          if (state.wasPlaying) {
+            if (state.audio && state.audio.paused) {
+              state.audio.play().catch(e => console.warn(`Failed to resume ${key} audio:`, e));
+            }
+            if (state.audioB && state.audioB.paused) {
+              state.audioB.play().catch(e => console.warn(`Failed to resume ${key} audioB:`, e));
+            }
+          }
+        });
+      }
+
+      // Track playing state for all players
+      function trackAudioState(key, audio, context, audioB = null) {
+        audioStates[key] = { ...audioStates[key], audio, context, audioB };
+        
+        if (audio) {
+          audio.addEventListener('play', () => { audioStates[key].wasPlaying = true; });
+          audio.addEventListener('pause', () => { audioStates[key].wasPlaying = false; });
+          audio.addEventListener('ended', () => { audioStates[key].wasPlaying = false; });
+        }
+        
+        if (audioB) {
+          audioB.addEventListener('play', () => { audioStates[key].wasPlaying = true; });
+          audioB.addEventListener('pause', () => { audioStates[key].wasPlaying = false; });
+          audioB.addEventListener('ended', () => { audioStates[key].wasPlaying = false; });
+        }
+      }
+
+      // Handle visibility changes (screen lock/unlock)
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          // Page became visible - resume audio
+          setTimeout(resumeAllAudio, 100);
+        }
+      });
+
+      // Handle page lifecycle events for mobile
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+          // Page restored from cache (iOS back/forward)
+          setTimeout(resumeAllAudio, 100);
+        }
+      });
+
+      // Media Session API - Enable lock screen controls & background playback
+      function updateMediaSession(title, artist = 'Audio Design Studios') {
+        if ('mediaSession' in navigator) {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: title,
+            artist: artist,
+            album: 'Audio Design Studios Portfolio'
+          });
+        }
+      }
+
+      // Initialize Media Session API handlers
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.setActionHandler('play', () => {
+          Object.values(audioStates).forEach(state => {
+            if (state.wasPlaying && state.audio) {
+              state.audio.play().catch(e => console.warn('Media Session play failed:', e));
+            }
+          });
+        });
+
+        navigator.mediaSession.setActionHandler('pause', () => {
+          Object.values(audioStates).forEach(state => {
+            if (state.audio && !state.audio.paused) {
+              state.audio.pause();
+            }
+          });
+        });
+      }
+
+      // Global drag handlers for all progress scrubbing
+      document.addEventListener('mousemove', (e) => {
+        if (activeDrag) {
+          e.preventDefault();
+          activeDrag.update(e);
+        }
+      });
+      
+      document.addEventListener('mouseup', () => {
+        if (activeDrag) {
+          activeDrag.element.style.cursor = 'pointer';
+          activeDrag = null;
+        }
+      });
+
+      const formatTime = (sec) => {
+        const safeSec = Math.max(0, Math.floor(sec || 0));
+        const m = Math.floor(safeSec / 60);
+        const s = safeSec % 60;
+        return `${m}:${s.toString().padStart(2, '0')}`;
+      };
+
+      // ====================================================================
+      // 1. DESIGN PLAYER
+      // ====================================================================
+      const designTracks = [
+        { title: 'Retrowave Pop Demo', url: '../allworks/Retrowave Synth Demo 2_03022026.mp3' },
+        { title: 'Retrowave Demo 2', url: '../allworks/Retrowave Demo 2_75bpm_03022026.mp3' },
+        { title: 'Bass Stinger (Design Demo)', url: '../allworks/Shifting of Khamsin Wind.mp3' },
+        { title: 'Perfume Trap (Instrumental)', url: '../allworks/Perfume Trap_INST_02252026.mp3' },
+        { title: 'Seen To Be (Instrumental)', url: '../allworks/Seen To Be_INST_02252026.mp3' }
+      ];
+
+      let designCurrentTrack = 0;
+      let designIsPlaying = false;
+      const designAudio = new Audio();
+      designAudio.preload = 'metadata';
+      window._designAudio = designAudio;
+      window._designTitle = '';
+      
+      const designAudioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const designAnalyser = designAudioContext.createAnalyser();
+      const designGain = designAudioContext.createGain();
+      
+      designAnalyser.fftSize = 256;
+      designAnalyser.smoothingTimeConstant = 0.92;
+      designGain.gain.value = 1;
+
+      let designVolumeDb = 0;
+      let designSourceConnected = false;
+      let designKnobAngle = 360;
+      let designProgressFill = null;
+      let designScrubber = null;
+      let designProgressRAF = null;
+
+      function designLoadTrack(index) {
+        if (index < 0 || index >= designTracks.length) return;
+        
+        designCurrentTrack = index;
+        const track = designTracks[index];
+        
+        designAudio.src = track.url;
+        window._designTitle = track.title || '';
+        
+        // Reset progress bar
+        if (designProgressFill) designProgressFill.style.width = '0%';
+        if (designScrubber) designScrubber.style.left = '0%';
+        
+        document.getElementById('designNowPlaying').textContent = track.title;
+        
+        document.querySelectorAll('#designPlaylistTracks .track-item').forEach((item, i) => {
+          item.classList.toggle('active', i === index);
+          if (i === index) {
+            const timeEl = item.querySelector('.track-item-time');
+            if (timeEl) timeEl.textContent = '0:00';
+          }
+        });
+      }
+
+      function designTogglePlay() {
+        if (!designAudio.paused) {
+          designAudio.pause();
+        } else {
+          designAudio.play().catch(e => console.warn('Audio play failed:', e));
+        }
+      }
+
+      function designPrevTrack() {
+        designCurrentTrack = (designCurrentTrack - 1 + designTracks.length) % designTracks.length;
+        designLoadTrack(designCurrentTrack);
+        if (designIsPlaying) {
+          designAudio.addEventListener('canplay', () => {
+            designAudio.play().catch(e => console.warn('Audio play failed:', e));
+          }, { once: true });
+        }
+      }
+
+      function designNextTrack(forcePlay) {
+        designCurrentTrack = (designCurrentTrack + 1) % designTracks.length;
+        designLoadTrack(designCurrentTrack);
+        if (forcePlay === true || designIsPlaying) {
+          designAudio.addEventListener('canplay', () => {
+            designAudio.play().catch(e => console.warn('Audio play failed:', e));
+          }, { once: true });
+        }
+      }
+
+      function designUpdateProgress() {
+        if (designAudio.duration && designProgressFill && designScrubber) {
+          const progress = (designAudio.currentTime / designAudio.duration) * 100;
+          designProgressFill.style.width = progress + '%';
+          designScrubber.style.left = progress + '%';
+          
+          const trackItems = document.querySelectorAll('#designPlaylistTracks .track-item');
+          if (trackItems[designCurrentTrack]) {
+            const timeEl = trackItems[designCurrentTrack].querySelector('.track-item-time');
+            if (timeEl) {
+              timeEl.textContent = `${formatTime(designAudio.currentTime)} / ${formatTime(designAudio.duration)}`;
+            }
+          }
+        }
+      }
+
+      function designStartProgressLoop() {
+        if (designProgressRAF) cancelAnimationFrame(designProgressRAF);
+        const step = () => {
+          if (designIsPlaying) {
+            designUpdateProgress();
+            designProgressRAF = requestAnimationFrame(step);
+          } else {
+            designProgressRAF = null;
+          }
+        };
+        designProgressRAF = requestAnimationFrame(step);
+      }
+
+      function designStopProgressLoop() {
+        if (designProgressRAF) {
+          cancelAnimationFrame(designProgressRAF);
+          designProgressRAF = null;
+        }
+      }
+
+      function designSeek(e) {
+        const progressBar = e.currentTarget;
+        const rect = progressBar.getBoundingClientRect();
+        const percent = (e.clientX - rect.left) / rect.width;
+        designAudio.currentTime = percent * designAudio.duration;
+        designUpdateProgress();
+      }
+
+
+      let designDragging = false;
+      let designKnobStartY = 0;
+      let designKnobStartAngle = 360;
+      let designKnobMoved = false;
+
+      function updateDesignVolumeDisplay() {
+        const knob = document.getElementById('designVolumeKnob');
+        if (knob) {
+          knob.style.transform = `rotate(${designKnobAngle - 360}deg)`;
+        }
+        const gain = Math.pow(10, designVolumeDb / 20);
+        designGain.gain.value = gain;
+      }
+
+      function designStartDrag(e) {
+        designDragging = true;
+        designKnobMoved = false;
+        designKnobStartY = e.touches ? e.touches[0].clientY : e.clientY;
+        designKnobStartAngle = designKnobAngle;
+        e.preventDefault();
+      }
+
+      function designDrag(e) {
+        if (!designDragging) return;
+        
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const deltaY = designKnobStartY - clientY;
+        
+        if (Math.abs(deltaY) > 2) {
+          designKnobMoved = true;
+        }
+        
+        const newAngle = Math.max(180, Math.min(420, designKnobStartAngle + deltaY));
+        designKnobAngle = newAngle;
+        designVolumeDb = -40 + ((designKnobAngle - 180) / 240) * 52;
+        updateDesignVolumeDisplay();
+        
+        e.preventDefault();
+      }
+
+      function designStopDrag() {
+        if (designDragging && !designKnobMoved) {
+          designVolumeDb = 0;
+          designKnobAngle = 360;
+          updateDesignVolumeDisplay();
+        }
+        designDragging = false;
+      }
+
+      function designPopulateTrackList() {
+        const trackList = document.getElementById('designPlaylistTracks');
+        trackList.innerHTML = '';
+        
+        designTracks.forEach((track, index) => {
+          const trackItem = document.createElement('div');
+          trackItem.className = 'track-item';
+          trackItem.innerHTML = `
+            <div class="track-item-number">${(index + 1)}</div>
+            <div class="track-item-title">${track.title}</div>
+            <div class="track-item-time">0:00</div>
+          `;
+          trackItem.addEventListener('click', () => {
+            designLoadTrack(index);
+            if (designIsPlaying) {
+              designAudio.addEventListener('canplay', () => {
+                designAudio.play().catch(e => console.warn('Audio play failed:', e));
+              }, { once: true });
+            } else {
+              designTogglePlay();
+            }
+          });
+          trackList.appendChild(trackItem);
+        });
+      }
+
+      // Initialize Design Player
+      const knob = document.getElementById('designVolumeKnob');
+      if (knob) {
+        knob.style.transform = `rotate(0deg)`;
+      }
+      
+      const mainWave = document.getElementById('designMainWave');
+      if (mainWave) {
+        designProgressFill = document.createElement('div');
+        designProgressFill.className = 'main-player-progress-fill';
+        designProgressFill.style.width = '0%';
+        mainWave.appendChild(designProgressFill);
+        
+        designScrubber = document.createElement('div');
+        designScrubber.className = 'main-player-scrubber';
+        mainWave.appendChild(designScrubber);
+      }
+      
+      designPopulateTrackList();
+      
+      if (designTracks.length > 0) {
+        const firstTrack = designTracks[0];
+        document.getElementById('designNowPlaying').textContent = firstTrack.title;
+        
+        designAudio.src = firstTrack.url;
+        designAudio.preload = 'metadata';
+        
+        const trackItems = document.querySelectorAll('#designPlaylistTracks .track-item');
+        if (trackItems.length > 0) {
+          trackItems[0].classList.add('active');
+        }
+      }
+      
+      document.getElementById('designPlayPauseBtn').addEventListener('click', designTogglePlay);
+      document.getElementById('designPrevBtn').addEventListener('click', designPrevTrack);
+      document.getElementById('designNextBtn').addEventListener('click', designNextTrack);
+      mainWave.addEventListener('click', designSeek);
+      
+      designAudio.addEventListener('timeupdate', designUpdateProgress);
+      designAudio.addEventListener('ended', () => {
+        designStopProgressLoop();
+        designNextTrack(true); // keep playing through the list
+      });
+      
+      designAudio.addEventListener('play', () => {
+        if (designAudioContext.state === 'suspended') {
+          designAudioContext.resume();
+        }
+        
+        if (!designSourceConnected) {
+          const source = designAudioContext.createMediaElementSource(designAudio);
+          source.connect(designAnalyser);
+          designAnalyser.connect(designGain);
+          designGain.connect(designAudioContext.destination);
+          designSourceConnected = true;
+        }
+        designStartProgressLoop();
+        
+        // Update Media Session for lock screen controls
+        const track = designTracks[designCurrentTrack];
+        if (track) updateMediaSession(track.title);
+      });
+
+      designAudio.addEventListener('pause', designStopProgressLoop);
+
+      // Keep the play button in step with the audio, even when another
+      // player or the lock screen pauses it
+      const designSyncButton = () => {
+        designIsPlaying = !designAudio.paused;
+        document.getElementById('designPlayPauseBtn').classList.toggle('playing', designIsPlaying);
+      };
+      designAudio.addEventListener('play', designSyncButton);
+      designAudio.addEventListener('pause', designSyncButton);
+      
+      updateDesignVolumeDisplay();
+      
+      const volumeKnob = document.getElementById('designVolumeKnob');
+      if (volumeKnob) {
+        volumeKnob.addEventListener('mousedown', designStartDrag);
+        volumeKnob.addEventListener('touchstart', designStartDrag, { passive: false });
+      }
+      document.addEventListener('mousemove', designDrag);
+      document.addEventListener('touchmove', designDrag, { passive: false });
+      document.addEventListener('mouseup', designStopDrag);
+      document.addEventListener('touchend', designStopDrag);
+      
+      
+      // Register Design Player for mobile audio handling
+      trackAudioState('design', designAudio, designAudioContext);
+
+      // ====================================================================
+      // 2. ANALOG PROCESSING - BEFORE/AFTER PLAYER (Using modular player system)
+      // ====================================================================
+      
+      const baTracks = [
+        { id: 1, title: 'Particle Ladder', before: '../highlights/Particle Ladder-KB-01-28-26_RAW.mp3', after: '../highlights/Particle Ladder-KB-01-28-26_FullMix.mp3' },
+        { id: 2, title: 'Chopin - Etude Op. 25 No. 12 (C Minor)', before: '../allworks/Chopin_Etude_Opus_25_No. 12_C Minor_Unmixed.mp3', after: '../allworks/Chopin_Etude_Opus_25_No. 12_C Minor_FullMix.mp3' },
+        { id: 3, title: 'Hysteria (Drum Cover)', before: '../highlights/B_hysteriadrum.mp3', after: '../highlights/A_hysteriadrum.mp3' },
+        { id: 4, title: 'Near Wild Heaven (R.E.M. Cover)', before: '../highlights/B_NearWildHeaven_12072025.mp3', after: '../highlights/A_NearWildHeaven_12072025.mp3' },
+        { id: 5, title: "We're In This Together (NIN Drum Cover)", before: '../highlights/B_wereinthistogetherdrum.mp3', after: '../highlights/A_wereinthistogetherdrum.mp3' },
+        { id: 6, title: 'Fortunate Supportive Thoughts', before: '../highlights/FortunateSupportiveThoughts_Dry.mp3', after: '../highlights/FortunateSupportiveThoughts_FullMix.mp3' },
+        { id: 7, title: 'Reggae Lights', before: '../highlights/ReggaeLights_Dry.mp3', after: '../highlights/ReggaeLights_FullMix.mp3' }
+      ];
+
+      const baPlayer = createBAPlayer({
+        tracks: baTracks,
+        toggleButtonId: 'baToggleButton',
+        beforeLabelClass: 'ba-toggle-before',
+        afterLabelClass: 'ba-toggle-after',
+        bypassLabelId: 'baBypassLabel',
+        volumeKnobId: 'baVolumeKnob',
+        volumeValueId: 'baVolumeValue',
+        playPauseBtnId: 'baPlayPauseBtn',
+        prevBtnId: 'baPrevBtn',
+        nextBtnId: 'baNextBtn',
+        nowPlayingId: 'baNowPlaying',
+        progressWrapperId: 'baWave',
+        trackListId: 'baPlaylistTracks'
+      });
+      
+      // Expose for track analyzer
+      window._baPlayer = baPlayer;
+
+      // ====================================================================
+      // ONE PLAYER AT A TIME - starting any player pauses the others
+      // ====================================================================
+      const playerGroups = [
+        [designAudio],
+        [baPlayer.beforeAudio, baPlayer.afterAudio] // before/after pair counts as one player
+      ];
+      playerGroups.forEach((group) => {
+        group.forEach((audio) => {
+          audio.addEventListener('play', () => {
+            playerGroups.forEach((other) => {
+              if (other === group) return;
+              other.forEach((a) => { if (!a.paused) a.pause(); });
+            });
+          });
+        });
+      });
+
+      // Register Before/After Player for mobile audio handling
+      trackAudioState('beforeAfter', baPlayer.beforeAudio, baPlayer.audioContext, baPlayer.afterAudio);
+    });
+  </script>
+
+
+  <!-- ========================================================================
+       ANALYSIS MODAL - Full-track analysis results
+       ======================================================================== -->
+  <div id="composeAnalysisModal" class="analysis-modal" style="display:none;" aria-hidden="true">
+    <div class="analysis-modal-content" role="dialog" aria-modal="true" aria-label="Track Analysis">
+      <button class="analysis-modal-close" id="composeAnalysisClose" aria-label="Close analysis">&times;</button>
+      <div class="analysis-results" id="composeAnalysisResults">
+        <span class="analysis-loading-text">Loading...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       INFO MODAL - Player Instructions
+       ======================================================================== -->
+  <div class="player-info-overlay" id="playerInfoOverlay" aria-hidden="true">
+    <div class="player-info-modal" role="dialog" aria-modal="true" aria-labelledby="playerInfoTitle">
+      <button class="player-info-close" id="playerInfoClose" aria-label="Close info">&times;</button>
+      <h2 class="player-info-title" id="playerInfoTitle">How to Use the Player</h2>
+      <div class="player-info-divider"></div>
+      <ul class="player-info-list">
+        <li>
+          <span class="player-info-icon">&#9654;</span>
+          <div>
+            <strong>Play / Pause</strong>
+            <p>Click the center button to start or pause playback. Clicking any track title will also begin playing it.</p>
+          </div>
+        </li>
+        <li>
+          <span class="player-info-icon">&#8644;</span>
+          <div>
+            <strong>Skip Tracks</strong>
+            <p>Use the left and right arrow buttons to jump to the previous or next track in the playlist.</p>
+          </div>
+        </li>
+        <li>
+          <span class="player-info-icon">&#9644;</span>
+          <div>
+            <strong>Progress Bar</strong>
+            <p>Click anywhere on the progress bar to seek to that position. Click and drag to scrub through the track in real time.</p>
+          </div>
+        </li>
+        <li>
+          <span class="player-info-icon">&#9678;</span>
+          <div>
+            <strong>Volume Knob</strong>
+            <p>Click and drag upward to raise the volume, or downward to lower it. A single click without dragging resets the level to 0 dB.</p>
+          </div>
+        </li>
+        <li>
+          <span class="player-info-icon">&#8651;</span>
+          <div>
+            <strong>Dry / Wet Toggle</strong>
+            <p>On the Analog Processing player, use this toggle to switch between the unprocessed (Dry) and processed (Wet) signal for a direct A/B comparison.</p>
+          </div>
+        </li>
+        <li>
+          <span class="player-info-icon">&#9741;</span>
+          <div>
+            <strong>Analyze</strong>
+            <p>Runs a full offline analysis on the currently loaded track. Results include integrated LUFS, true peak, dynamic range, BPM, key, spectral character, and stereo image. Tap ANALYZE with a track loaded — analysis runs in a background pass and may take a few seconds for longer files.</p>
+            <p style="margin-top:0.5rem; font-size:0.85em; color:rgba(200,200,200,0.6);">
+              <strong style="color:rgba(126,201,143,0.7);">Platform targets:</strong><br>
+              Spotify / YouTube &nbsp;&nbsp;–14 LUFS / &lt;–1.0 dBTP<br>
+              Apple Music &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;–16 LUFS / &lt;–1.0 dBTP<br>
+              Tidal &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;–14 LUFS / &lt;–1.0 dBTP<br>
+              Amazon Music &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;–14 LUFS / &lt;–2.0 dBTP<br>
+              Podcast &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;–16 LUFS / &lt;–1.0 dBTP<br>
+              EBU R128 Broadcast &nbsp;–23 LUFS / &lt;–1.0 dBTP<br>
+              ATSC A/85 (US TV) &nbsp;&nbsp;–24 LUFS / &lt;–2.0 dBTP
+            </p>
+          </div>
+        </li>
+      </ul>
+      <div class="player-info-footer">Click outside this window or press Esc to close</div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FOOTER - Contact Information
+       ======================================================================== -->
+  <footer id="footer" class="site-footer">
+    <div class="footer-content">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:music@kartergbrown.com">music@kartergbrown.com</a></p>
+      <p><a href="../processor/" class="footer-special-link">Processor</a></p>
+      <p><a href="https://offworlddepot.com/seller/cdace954-17ca-4f98-8371-7644f9485220" class="footer-special-link">Off World Depot</a></p>
+      <p class="footer-copy">© <span id="year"></span> Audio Design Studios. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared analysis engine -->
+  <script src="../analyzer.js"></script>
+
+  <!-- ========================================================================
+       TRACK ANALYZER — wires each player's ANALYZE button to AudioAnalyzer
+       ======================================================================== -->
+  <script>
+  (function () {
+    const modal   = document.getElementById('composeAnalysisModal');
+    const closeBtn = document.getElementById('composeAnalysisClose');
+    const results = document.getElementById('composeAnalysisResults');
+
+    function closeModal() { modal.style.display = 'none'; }
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    // ── Analog Processing (BA before/after player) ────────────────────────────
+    document.getElementById('baAnalyzeBtn')?.addEventListener('click', () => {
+      const url   = window._baPlayer?.getActiveUrl();
+      const title = window._baPlayer?.getActiveTitle();
+      if (!url) { alert('Load a track first.'); return; }
+      modal.style.display = 'flex';
+      AudioAnalyzer.run(url, title || 'Analog Processing', results);
+    });
+
+    // ── Productions ───────────────────────────────────────────────────────────
+    document.getElementById('designAnalyzeBtn')?.addEventListener('click', () => {
+      const audio = window._designAudio;
+      const title = window._designTitle;
+      if (!audio?.src || audio.src === window.location.href) { alert('Load a track first.'); return; }
+      modal.style.display = 'flex';
+      AudioAnalyzer.run(audio.src, title || 'Productions', results);
+    });
+
+  })();
+  </script>
+
+</body>
+</html>

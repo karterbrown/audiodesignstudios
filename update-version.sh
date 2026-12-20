@@ -23,12 +23,13 @@ fi
 SED "s/index\.css?v=[0-9]*/index.css?v=$NEW_VERSION/g" *.html
 SED "s/editorial\.css?v=[0-9]*/editorial.css?v=$NEW_VERSION/g" *.html
 SED "s/compose\.css?v=[0-9]*/compose.css?v=$NEW_VERSION/g" compose/index.html
+SED "s/production\.css?v=[0-9]*/production.css?v=$NEW_VERSION/g" production/index.html
 SED "s/matrix\.css?v=[0-9]*/matrix.css?v=$NEW_VERSION/g" compose/index.html matrix/index.html
 SED "s/processor\.css?v=[0-9]*/processor.css?v=$NEW_VERSION/g" processor/index.html
 
 # Update JavaScript file versions in HTML files
-SED "s/content\.js?v=[0-9]*/content.js?v=$NEW_VERSION/g" *.html compose/index.html
-SED "s/compose-players\.js?v=[0-9]*/compose-players.js?v=$NEW_VERSION/g" compose/index.html
+SED "s/content\.js?v=[0-9]*/content.js?v=$NEW_VERSION/g" *.html compose/index.html production/index.html
+SED "s/production-players\.js?v=[0-9]*/production-players.js?v=$NEW_VERSION/g" production/index.html
 
 echo "✓ Version updated in all HTML files"
 echo "✓ New version: $NEW_VERSION"

@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="./processor.css?v=1797461333" />
+  <link rel="stylesheet" href="./processor.css?v=1797781963" />
 </head>
 
 <body>
@@ -115,7 +115,7 @@
           </div>
 
           <!-- ================================================================
-               PLAYER &mdash; VU METER + METERING DISPLAY
+               PLAYER &mdash; LEVEL LADDER + METERING DISPLAY
                ================================================================ -->
           <div class="ba-global-toggle-section">
             <div class="ba-meter-container">
@@ -123,38 +123,7 @@
                 <span class="ba-toggle-label proc-toggle-before">A</span>
                 <span class="ba-toggle-label proc-toggle-after">B</span>
               </div>
-              <div class="ba-meter-display" id="procMeterDisplay">
-                <div class="ba-meter-scale">
-                  <div class="ba-meter-vu-line"></div>
-                  <div class="ba-meter-tick" style="left: 0%;"></div><span class="ba-meter-label" style="left: 0%;">20</span>
-                  <div class="ba-meter-tick" style="left: 7.7%;"></div><span class="ba-meter-label" style="left: 7.7%;">10</span>
-                  <div class="ba-meter-tick" style="left: 15.4%;"></div><span class="ba-meter-label" style="left: 15.4%;">7</span>
-                  <div class="ba-meter-tick small" style="left: 23%;"></div>
-                  <div class="ba-meter-tick" style="left: 30.8%;"></div><span class="ba-meter-label" style="left: 30.8%;">5</span>
-                  <div class="ba-meter-tick small" style="left: 38.5%;"></div>
-                  <div class="ba-meter-tick" style="left: 46.2%;"></div><span class="ba-meter-label" style="left: 46.2%;">3</span>
-                  <div class="ba-meter-tick" style="left: 53.8%;"></div><span class="ba-meter-label" style="left: 53.8%;">2</span>
-                  <div class="ba-meter-tick" style="left: 61.5%;"></div><span class="ba-meter-label" style="left: 61.5%;">1</span>
-                  <div class="ba-meter-tick" style="left: 76.9%;"></div><span class="ba-meter-label" style="left: 76.9%;">0</span>
-                  <div class="ba-meter-tick" style="left: 84.6%;"></div><span class="ba-meter-label red" style="left: 84.6%;">1</span>
-                  <div class="ba-meter-tick" style="left: 92.3%;"></div><span class="ba-meter-label red" style="left: 92.3%;">2</span>
-                  <div class="ba-meter-tick" style="left: 100%;"></div><span class="ba-meter-label red" style="left: 100%;">3</span>
-                  <div class="ba-meter-percent-line"></div>
-                  <div class="ba-meter-percent-tick" style="left: 0%;"></div>
-                  <div class="ba-meter-percent-tick" style="left: 7.7%;"></div>
-                  <div class="ba-meter-percent-tick" style="left: 15.4%;"></div><span class="ba-meter-percent-label" style="left: 15.4%;">20</span>
-                  <div class="ba-meter-percent-tick" style="left: 23%;"></div>
-                  <div class="ba-meter-percent-tick" style="left: 30.8%;"></div><span class="ba-meter-percent-label" style="left: 30.8%;">40</span>
-                  <div class="ba-meter-percent-tick" style="left: 38.5%;"></div>
-                  <div class="ba-meter-percent-tick" style="left: 46.2%;"></div><span class="ba-meter-percent-label" style="left: 46.2%;">60</span>
-                  <div class="ba-meter-percent-tick" style="left: 53.8%;"></div>
-                  <div class="ba-meter-percent-tick" style="left: 61.5%;"></div><span class="ba-meter-percent-label" style="left: 61.5%;">80</span>
-                  <div class="ba-meter-percent-tick" style="left: 76.9%;"></div><span class="ba-meter-percent-label" style="left: 76.9%;">100</span>
-                </div>
-                <div class="ba-meter-needle" id="procMeterNeedle"></div>
-                <div class="ba-meter-branding">AUDIO DESIGN STUDIOS</div>
-                <div class="ba-meter-vu-display" id="procVuDisplay">0 VU</div>
-
+              <div class="ba-meter-display ba-meter-display--led" id="procMeterDisplay">
                 <!-- Vertical peak / RMS ladder (dBFS) -->
                 <div class="ba-led-meter" aria-hidden="true">
                   <div class="ba-led-scale">
@@ -435,7 +404,6 @@
       window.addEventListener('pagehide', cleanup);
 
       // DOM References
-      const meterNeedle     = document.getElementById('procMeterNeedle');
       const ledPeakFill     = document.getElementById('procLedPeakFill');
       const ledPeakHold     = document.getElementById('procLedPeakHold');
       const ledRmsFill      = document.getElementById('procLedRmsFill');
@@ -451,7 +419,6 @@
       const rmsDisplay      = document.getElementById('procRmsValue');
       const lufsDisplay     = document.getElementById('procLufsValue');
       const truePeakDisplay = document.getElementById('procTruePeakValue');
-      const vuDisplay       = document.getElementById('procVuDisplay');
       const sourceDisplay   = document.getElementById('procSourceValue');
       const lraDisplay      = document.getElementById('procLraValue');
       const toggleButton    = document.getElementById('procToggleButton');
@@ -684,27 +651,6 @@
       let afterLufsSumSq = 0, beforeLufsSumSq = 0;
       let afterTruePeakHold = -100, beforeTruePeakHold = -100;
       let lraValues = [], lraCached = 0, lraFrame = 0;
-      let needleAngle = -50;
-
-      // ---- VU scale: dB -> fraction across the printed face -----------------
-      // Must match the tick positions in the markup so the needle lands on the marks.
-      const VU_SCALE = [
-        [-20, 0.000], [-10, 0.077], [-7, 0.154], [-5, 0.308], [-3, 0.462],
-        [-2, 0.538],  [-1, 0.615],  [0, 0.769],  [1, 0.846],  [2, 0.923], [3, 1.000]
-      ];
-      function vuFraction(vu) {
-        if (vu <= VU_SCALE[0][0]) return 0;
-        const last = VU_SCALE[VU_SCALE.length - 1];
-        if (vu >= last[0]) return 1;
-        for (let i = 1; i < VU_SCALE.length; i++) {
-          const [d1, p1] = VU_SCALE[i];
-          if (vu <= d1) {
-            const [d0, p0] = VU_SCALE[i - 1];
-            return p0 + (vu - d0) / (d1 - d0) * (p1 - p0);
-          }
-        }
-        return 1;
-      }
 
       // ---- Vertical dBFS ladder ---------------------------------------------
       const LED_MIN_DB = -60, LED_MAX_DB = 0;
@@ -739,14 +685,11 @@
         afterLufsSumSq = 0; beforeLufsSumSq = 0;
         afterTruePeakHold = -100; beforeTruePeakHold = -100;
         lraValues = []; lraCached = 0; lraFrame = 0;
-        needleAngle = -50;
         resetLeds();
         if (rmsDisplay)       rmsDisplay.textContent       = '-\u221E dB';
         if (truePeakDisplay)  truePeakDisplay.textContent  = '-\u221E dBTP';
         if (lufsDisplay)      lufsDisplay.textContent      = '-\u221E LUFS';
-        if (vuDisplay)        vuDisplay.textContent        = '-\u221E VU';
         if (lraDisplay)       lraDisplay.textContent       = '-- LU';
-        if (meterNeedle)      meterNeedle.style.transform  = 'translateX(-50%) rotate(-50deg)';
       }
 
       // Playback state
@@ -817,18 +760,10 @@
 
       function stopVU() {
         if (vuRAF) { cancelAnimationFrame(vuRAF); vuRAF = null; }
-        const decayLoop = () => {
-          needleAngle += (-50 - needleAngle) * 0.1;
-          meterNeedle.style.transform = `translateX(-50%) rotate(${needleAngle}deg)`;
-          if (Math.abs(needleAngle - (-50)) > 0.1) requestAnimationFrame(decayLoop);
-          else { needleAngle = -50; meterNeedle.style.transform = 'translateX(-50%) rotate(-50deg)'; }
-        };
-        decayLoop();
         resetLeds();
         if (rmsDisplay)       rmsDisplay.textContent       = '-\u221E dB';
         if (truePeakDisplay)  truePeakDisplay.textContent  = '-\u221E dBTP';
         if (lufsDisplay)      lufsDisplay.textContent      = '-\u221E LUFS';
-        if (vuDisplay)        vuDisplay.textContent        = '-\u221E VU';
       }
 
       function startVU() {
@@ -909,14 +844,6 @@
             if (sorted.length > 20) lraCached = sorted[Math.floor(sorted.length * 0.95)] - sorted[Math.floor(sorted.length * 0.1)];
           }
 
-          // VU: 0 VU = -18 dBFS, measured pre-fader so A/B stays comparable.
-          const vuReading = stRmsDb + 18;
-          // Standard VU ballistics: ~300 ms to 99% of a step, symmetric.
-          const targetAngle = -50 + vuFraction(vuReading) * 100;
-          const vuCoef = 1 - Math.exp(-dt / 0.065);
-          needleAngle += (targetAngle - needleAngle) * vuCoef;
-          meterNeedle.style.transform = `translateX(-50%) rotate(${needleAngle}deg)`;
-
           // Vertical ladder: fast-attack digital peak + 300 ms RMS, both with peak-hold.
           const peakAtt = 1 - Math.exp(-dt / 0.002);
           const peakRel = 1 - Math.exp(-dt / 0.35);
@@ -935,7 +862,6 @@
           if (nowMs - lastDisplayUpdate >= 100) {
             lastDisplayUpdate = nowMs;
             if (sourceDisplay)    sourceDisplay.textContent    = afterMode ? 'B' : 'A';
-            if (vuDisplay)        vuDisplay.textContent        = vuReading > -99 ? `${vuReading >= 0 ? '+' : ''}${vuReading.toFixed(1)} VU` : '-\u221E VU';
             if (rmsDisplay)       rmsDisplay.textContent       = stRmsDb > -99 ? `${stRmsDb.toFixed(1)} dB` : '-\u221E dB';
             if (truePeakDisplay)  truePeakDisplay.textContent  = truePeak > -99 ? `${truePeak.toFixed(1)} dBTP` : '-\u221E dBTP';
             if (lufsDisplay)      lufsDisplay.textContent      = lufsValue > -99 ? `${lufsValue.toFixed(1)} LUFS` : '-\u221E LUFS';
@@ -1656,7 +1582,7 @@
           <span class="player-info-icon">&#9707;</span>
           <div>
             <strong>Meters</strong>
-            <p>The needle is a VU meter with standard 300&nbsp;ms ballistics, referenced so 0&nbsp;VU equals &minus;18&nbsp;dBFS. The vertical ladder beside it shows level in dBFS: PK is the inter-sample peak with a fast attack, RMS is the averaged level, and both carry a peak-hold marker. Green sits below &minus;18&nbsp;dBFS, yellow runs from &minus;18 to &minus;6, and red is the last 6&nbsp;dB before full scale. Both meters read the file itself, so the volume knob and the streaming preview never change what they show.</p>
+            <p>The level ladder shows level in dBFS: PK is the inter-sample peak with a fast attack, RMS is the averaged level, and both carry a peak-hold marker. Green sits below &minus;18&nbsp;dBFS, yellow runs from &minus;18 to &minus;6, and red is the last 6&nbsp;dB before full scale. The meters read the file itself, so the volume knob and the streaming preview never change what they show.</p>
           </div>
         </li>
         <li>

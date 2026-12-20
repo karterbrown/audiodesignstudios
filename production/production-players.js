@@ -140,6 +140,8 @@ function createBAPlayer(config) {
   }
 
   function updateVUMeter() {
+    // VU needle removed from the site; nothing to animate.
+    if (!meterNeedle) { vuMeterRAF = null; return; }
     const activeAudio = afterMode ? afterAudio : beforeAudio;
 
     if (activeAudio.paused) {

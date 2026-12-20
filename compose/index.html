@@ -3,7 +3,7 @@
 
 <!-- ============================================================================
      COMPOSE PAGE - Audio Design Studios
-     Sound design, FX, and original composition portfolio
+     Original scores and sample works players
      ============================================================================ -->
 
 <head>
@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="./compose.css?v=1797461333" />
+  <link rel="stylesheet" href="./compose.css?v=1797781963" />
   
   <style>
     /* Hidden Tracks Page Specific Styles */
@@ -1276,285 +1276,29 @@
     <nav class="nav">
       <a href="../">Design</a>
       <a href="../compose/">Compose</a>
+      <a href="../production/">Production</a>
       <a href="../#contact" class="special-link">Contact</a>
     </nav>
   </header>
 
 
   <!-- ═══════════════════════════════════════════════════════════════════════
-       ðŸ“‹ PAGE SECTION ORDER MAP
+       PAGE SECTION ORDER MAP
        ═══════════════════════════════════════════════════════════════════════
        
        This page contains the following sections in this order:
        To reorder: Cut & paste the entire section block below
        
-       1. [#contact-form]         Get In Touch - Contact Form (3-Column Layout)
-       2. [#design]               DESIGN - Sound Design & FX Portfolio
-       3. [#compose]              COMPOSE - Original Compositions Portfolio
-       4. [#footer]               Site Footer with Contact Info
+       1. [#compose]              COMPOSE - Original Score banner
+       2. (playlists)             Original Scores + Sample Works players
+       3. [#footer]               Site Footer with Contact Info
        
        TIP: Each section starts with a comment matching the name above.
             Use your editor's search (Cmd/Ctrl+F) to jump to any section.
             Example: Search for "DESIGN" to find that section.
        
-       NOTE: Scripts for audio players appear after the COMPOSE section.
+       NOTE: Scripts for the audio players appear after the players.
        ═══════════════════════════════════════════════════════════════════════ -->
-
-  <!-- ========================================================================
-       DESIGN - Sound Design & FX
-       ======================================================================== -->
-  <section id="design" class="env-image env-design">
-    <h1 class="banner-title">Listen to Karter's Music</h1>
-  </section>
-
-  <!-- Audio Players: Design + Analog Processing -->
-  <section class="playlists-section">
-    <div class="playlists-container design-analog-container">
-    <div class="hidden-player-card">
-      <h2 class="hidden-player-title">Analog Processing</h2>
-      <!-- VU Meter Style Toggle -->
-      <div class="ba-global-toggle-section">
-        <!-- Power Button -->
-        <div class="power-button-container">
-          <button class="info-button" aria-label="Player info">INFO</button>
-          <a href="../" class="power-button" aria-label="Power - Return to Design">POWER</a>
-        </div>
-        
-        <div class="ba-meter-container">
-          <div class="ba-toggle-labels">
-            <span class="ba-toggle-label ba-toggle-before">Dry</span>
-            <span class="ba-toggle-label ba-toggle-after">Wet</span>
-          </div>
-          <div class="ba-meter-display" id="baMeterDisplay">
-            <div class="ba-meter-scale">
-              <!-- Main VU line -->
-              <div class="ba-meter-vu-line"></div>
-              
-              <!-- Top VU scale: -20, -10, -7, -5, -3, -2, -1, 0, +1, +2, +3 -->
-              <div class="ba-meter-tick" style="left: 0%;"></div>
-              <span class="ba-meter-label" style="left: 0%;">20</span>
-              
-              <div class="ba-meter-tick" style="left: 7.7%;"></div>
-              <span class="ba-meter-label" style="left: 7.7%;">10</span>
-              
-              <div class="ba-meter-tick" style="left: 15.4%;"></div>
-              <span class="ba-meter-label" style="left: 15.4%;">7</span>
-              
-              <div class="ba-meter-tick small" style="left: 23%;"></div>
-              
-              <div class="ba-meter-tick" style="left: 30.8%;"></div>
-              <span class="ba-meter-label" style="left: 30.8%;">5</span>
-              
-              <div class="ba-meter-tick small" style="left: 38.5%;"></div>
-              
-              <div class="ba-meter-tick" style="left: 46.2%;"></div>
-              <span class="ba-meter-label" style="left: 46.2%;">3</span>
-              
-              <div class="ba-meter-tick" style="left: 53.8%;"></div>
-              <span class="ba-meter-label" style="left: 53.8%;">2</span>
-              
-              <div class="ba-meter-tick" style="left: 61.5%;"></div>
-              <span class="ba-meter-label" style="left: 61.5%;">1</span>
-              
-              <div class="ba-meter-tick" style="left: 76.9%;"></div>
-              <span class="ba-meter-label" style="left: 76.9%;">0</span>
-              
-              <div class="ba-meter-tick" style="left: 84.6%;"></div>
-              <span class="ba-meter-label red" style="left: 84.6%;">1</span>
-              
-              <div class="ba-meter-tick" style="left: 92.3%;"></div>
-              <span class="ba-meter-label red" style="left: 92.3%;">2</span>
-              
-              <div class="ba-meter-tick" style="left: 100%;"></div>
-              <span class="ba-meter-label red" style="left: 100%;">3</span>
-              
-              <!-- Bottom percentage line (0-100%) -->
-              <div class="ba-meter-percent-line"></div>
-              
-              <div class="ba-meter-percent-tick" style="left: 0%;"></div>
-              <div class="ba-meter-percent-tick" style="left: 7.7%;"></div>
-              <div class="ba-meter-percent-tick" style="left: 15.4%;"></div>
-              <span class="ba-meter-percent-label" style="left: 15.4%;">20</span>
-              
-              <div class="ba-meter-percent-tick" style="left: 23%;"></div>
-              <div class="ba-meter-percent-tick" style="left: 30.8%;"></div>
-              <span class="ba-meter-percent-label" style="left: 30.8%;">40</span>
-              
-              <div class="ba-meter-percent-tick" style="left: 38.5%;"></div>
-              <div class="ba-meter-percent-tick" style="left: 46.2%;"></div>
-              <span class="ba-meter-percent-label" style="left: 46.2%;">60</span>
-              
-              <div class="ba-meter-percent-tick" style="left: 53.8%;"></div>
-              <div class="ba-meter-percent-tick" style="left: 61.5%;"></div>
-              <span class="ba-meter-percent-label" style="left: 61.5%;">80</span>
-              
-              <div class="ba-meter-percent-tick" style="left: 76.9%;"></div>
-              <span class="ba-meter-percent-label" style="left: 76.9%;">100</span>
-            </div>
-            <div class="ba-meter-needle" id="baMeterNeedle"></div>
-            <div class="ba-meter-branding">AUDIO DESIGN STUDIOS</div>
-          </div>
-        </div>
-        <div class="ba-controls-row">
-          <div style="display: flex; flex-direction: column; align-items: center;">
-            <button class="ba-toggle-button" id="baToggleButton" aria-label="Toggle Before/After"></button>
-            <div class="ba-bypass-label" id="baBypassLabel">Bypass</div>
-          </div>
-          <div class="ba-volume-control">
-            <div class="ba-volume-knob-container">
-              <div class="ba-volume-tick"></div>
-              <div class="ba-volume-tick"></div>
-              <div class="ba-volume-tick"></div>
-              <div class="ba-volume-db-label">-40</div>
-              <div class="ba-volume-db-label">0</div>
-              <div class="ba-volume-db-label">+12</div>
-              <div class="ba-volume-knob" id="baVolumeKnob" aria-label="Volume Control"></div>
-              <div class="ba-volume-arc"></div>
-            </div>
-            <div class="ba-volume-value" id="baVolumeValue">0 dB</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Now Playing Display -->
-      <div id="baNowPlaying" class="now-playing-info">No track playing</div>
-
-      <!-- Progress Bar -->
-      <div id="baWave" class="main-player-progress" aria-hidden="true"></div>
-
-      <!-- Transport Controls -->
-      <div class="playlist-player-controls">
-        <button id="baPrevBtn" class="control-btn" aria-label="Back to beginning"></button>
-        <button id="baPlayPauseBtn" class="control-btn control-btn-play" aria-label="Play/Pause"></button>
-        <button id="baNextBtn" class="control-btn" aria-label="Next track"></button>
-        <button class="control-btn-analyze" id="baAnalyzeBtn" aria-label="Analyze current track">ANALYZE</button>
-      </div>
-
-      <!-- Track List -->
-      <div class="track-list" id="baPlaylistTracks">
-        <!-- Tracks will be injected via JavaScript -->
-      </div>
-    </div>
-
-    <div class="design-player-card">
-      <h2 class="design-player-title">Productions</h2>
-      
-      <!-- Module: VU Meter and Volume Control -->
-      <div class="design-meter-section">
-        <!-- Power Button -->
-        <div class="power-button-container">
-          <button class="info-button" aria-label="Player info">INFO</button>
-          <a href="../" class="power-button" aria-label="Power - Return to Design">POWER</a>
-        </div>
-        
-        <div class="design-meter-container">
-          <div class="design-meter-display" id="designMeterDisplay">
-            <div class="design-meter-scale">
-              <!-- Main VU line -->
-              <div class="design-meter-vu-line"></div>
-              
-              <!-- Top VU scale -->
-              <div class="design-meter-tick" style="left: 0%;"></div>
-              <span class="design-meter-label" style="left: 0%;">20</span>
-              
-              <div class="design-meter-tick" style="left: 7.7%;"></div>
-              <span class="design-meter-label" style="left: 7.7%;">10</span>
-              
-              <div class="design-meter-tick" style="left: 15.4%;"></div>
-              <span class="design-meter-label" style="left: 15.4%;">7</span>
-              
-              <div class="design-meter-tick small" style="left: 23%;"></div>
-              
-              <div class="design-meter-tick" style="left: 30.8%;"></div>
-              <span class="design-meter-label" style="left: 30.8%;">5</span>
-              
-              <div class="design-meter-tick small" style="left: 38.5%;"></div>
-              
-              <div class="design-meter-tick" style="left: 46.2%;"></div>
-              <span class="design-meter-label" style="left: 46.2%;">3</span>
-              
-              <div class="design-meter-tick" style="left: 53.8%;"></div>
-              <span class="design-meter-label" style="left: 53.8%;">2</span>
-              
-              <div class="design-meter-tick" style="left: 61.5%;"></div>
-              <span class="design-meter-label" style="left: 61.5%;">1</span>
-              
-              <div class="design-meter-tick" style="left: 76.9%;"></div>
-              <span class="design-meter-label" style="left: 76.9%;">0</span>
-              
-              <div class="design-meter-tick" style="left: 84.6%;"></div>
-              <span class="design-meter-label red" style="left: 84.6%;">1</span>
-              
-              <div class="design-meter-tick" style="left: 92.3%;"></div>
-              <span class="design-meter-label red" style="left: 92.3%;">2</span>
-              
-              <div class="design-meter-tick" style="left: 100%;"></div>
-              <span class="design-meter-label red" style="left: 100%;">3</span>
-              
-              <!-- Bottom percentage line -->
-              <div class="design-meter-percent-line"></div>
-              
-              <div class="design-meter-percent-tick" style="left: 0%;"></div>
-              <div class="design-meter-percent-tick" style="left: 7.7%;"></div>
-              <div class="design-meter-percent-tick" style="left: 15.4%;"></div>
-              <span class="design-meter-percent-label" style="left: 15.4%;">20</span>
-              
-              <div class="design-meter-percent-tick" style="left: 23%;"></div>
-              <div class="design-meter-percent-tick" style="left: 30.8%;"></div>
-              <span class="design-meter-percent-label" style="left: 30.8%;">40</span>
-              
-              <div class="design-meter-percent-tick" style="left: 38.5%;"></div>
-              <div class="design-meter-percent-tick" style="left: 46.2%;"></div>
-              <span class="design-meter-percent-label" style="left: 46.2%;">60</span>
-              
-              <div class="design-meter-percent-tick" style="left: 53.8%;"></div>
-              <div class="design-meter-percent-tick" style="left: 61.5%;"></div>
-              <span class="design-meter-percent-label" style="left: 61.5%;">80</span>
-              
-              <div class="design-meter-percent-tick" style="left: 76.9%;"></div>
-              <span class="design-meter-percent-label" style="left: 76.9%;">100</span>
-            </div>
-            <div class="design-meter-needle" id="designMeterNeedle"></div>
-            <div class="design-meter-branding">AUDIO DESIGN STUDIOS</div>
-          </div>
-        </div>
-        <div class="design-controls-row">
-          <div class="design-volume-control">
-            <div class="design-volume-knob-container">
-              <div class="design-volume-tick"></div>
-              <div class="design-volume-tick"></div>
-              <div class="design-volume-tick"></div>
-              <div class="design-volume-db-label">-40</div>
-              <div class="design-volume-db-label">0</div>
-              <div class="design-volume-db-label">+12</div>
-              <div class="design-volume-knob" id="designVolumeKnob" aria-label="Volume Control"></div>
-              <div class="design-volume-arc"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Track Controls -->
-      <!-- Now Playing Display -->
-      <div id="designNowPlaying" class="now-playing-info">No track playing</div>
-
-      <!-- Progress Bar -->
-      <div id="designMainWave" class="main-player-progress" aria-hidden="true"></div>
-
-      <!-- Transport Controls -->
-      <div class="playlist-player-controls">
-        <button id="designPrevBtn" class="control-btn" aria-label="Back to beginning"></button>
-        <button id="designPlayPauseBtn" class="control-btn control-btn-play" aria-label="Play/Pause"></button>
-        <button id="designNextBtn" class="control-btn" aria-label="Next track"></button>
-        <button class="control-btn-analyze" id="designAnalyzeBtn" aria-label="Analyze current track">ANALYZE</button>
-      </div>
-
-      <!-- Track List -->
-      <div class="track-list" id="designPlaylistTracks">
-        <!-- Tracks will be injected via JavaScript -->
-      </div>
-    </div>
-  </section>
 
   <!-- ========================================================================
        COMPOSE - Original Compositions
@@ -1565,26 +1309,30 @@
 
   <!-- ======================================================================
        Full-Width Playlists (2 Custom Audio Players)
-       Left: Daughter of the Plains | Right: All Works
+       Left: Original Scores | Right: Sample Works
        ====================================================================== -->
   <section class="playlists-section">
     <div class="playlists-container">
       
-      <!-- Left Playlist: Daughter of the Plains -->
+      <!-- Left Playlist: Original Scores -->
       <div class="playlist-card">
-        <!-- Album Art & Title -->
+        <!-- Artwork carousel & Title (slides are built from SCORE_PROJECTS in the script) -->
         <div class="playlist-card-header">
-          <div class="playlist-album-art">
-            <picture>
-              <source media="(min-width:1200px)" srcset="../daughteroftheplains/daughteroftheplains2000.webp">
-              <source media="(min-width:720px)" srcset="../daughteroftheplains/daughteroftheplains1400.webp">
-              <img src="../daughteroftheplains/daughteroftheplains800.webp" alt="Daughter of the Plains" loading="eager" fetchpriority="high">
-            </picture>
+          <div class="playlist-album-art score-carousel" id="scoreCarousel" role="region" aria-roledescription="carousel" aria-label="Original Scores artwork">
+            <div class="score-carousel-track" id="scoreCarouselTrack">
+              <div class="score-carousel-slide is-active">
+                <img src="../daughteroftheplains/daughteroftheplains800.webp" alt="Daughter of the Plains" loading="eager" fetchpriority="high">
+              </div>
+            </div>
+            <button type="button" class="score-carousel-arrow score-carousel-prev" aria-label="Previous artwork" hidden>&#8249;</button>
+            <button type="button" class="score-carousel-arrow score-carousel-next" aria-label="Next artwork" hidden>&#8250;</button>
+            <div class="score-carousel-caption" id="scoreCarouselCaption" aria-live="polite">Daughter of the Plains</div>
+            <div class="score-carousel-dots" id="scoreCarouselDots" hidden></div>
           </div>
-          <h3>Daughter of the Plains</h3>
+          <h3>Original Scores</h3>
         </div>
         
-        <!-- Module: VU Meter and Volume Control -->
+        <!-- Module: Volume Control -->
         <div class="portfolio-meter-section">
           <!-- Power Button -->
           <div class="power-button-container">
@@ -1592,77 +1340,6 @@
             <a href="../" class="power-button" aria-label="Power - Return to Design">POWER</a>
           </div>
           
-          <div class="portfolio-meter-container">
-            <div class="portfolio-meter-display" id="daughterMeterDisplay">
-              <div class="portfolio-meter-scale">
-                <!-- Main VU line -->
-                <div class="portfolio-meter-vu-line"></div>
-                
-                <!-- Top VU scale -->
-                <div class="portfolio-meter-tick" style="left: 0%;"></div>
-                <span class="portfolio-meter-label" style="left: 0%;">20</span>
-                
-                <div class="portfolio-meter-tick" style="left: 7.7%;"></div>
-                <span class="portfolio-meter-label" style="left: 7.7%;">10</span>
-                
-                <div class="portfolio-meter-tick" style="left: 15.4%;"></div>
-                <span class="portfolio-meter-label" style="left: 15.4%;">7</span>
-                
-                <div class="portfolio-meter-tick small" style="left: 23%;"></div>
-                
-                <div class="portfolio-meter-tick" style="left: 30.8%;"></div>
-                <span class="portfolio-meter-label" style="left: 30.8%;">5</span>
-                
-                <div class="portfolio-meter-tick small" style="left: 38.5%;"></div>
-                
-                <div class="portfolio-meter-tick" style="left: 46.2%;"></div>
-                <span class="portfolio-meter-label" style="left: 46.2%;">3</span>
-                
-                <div class="portfolio-meter-tick" style="left: 53.8%;"></div>
-                <span class="portfolio-meter-label" style="left: 53.8%;">2</span>
-                
-                <div class="portfolio-meter-tick" style="left: 61.5%;"></div>
-                <span class="portfolio-meter-label" style="left: 61.5%;">1</span>
-                
-                <div class="portfolio-meter-tick" style="left: 76.9%;"></div>
-                <span class="portfolio-meter-label" style="left: 76.9%;">0</span>
-                
-                <div class="portfolio-meter-tick" style="left: 84.6%;"></div>
-                <span class="portfolio-meter-label red" style="left: 84.6%;">1</span>
-                
-                <div class="portfolio-meter-tick" style="left: 92.3%;"></div>
-                <span class="portfolio-meter-label red" style="left: 92.3%;">2</span>
-                
-                <div class="portfolio-meter-tick" style="left: 100%;"></div>
-                <span class="portfolio-meter-label red" style="left: 100%;">3</span>
-                
-                <!-- Bottom percentage line -->
-                <div class="portfolio-meter-percent-line"></div>
-                
-                <div class="portfolio-meter-percent-tick" style="left: 0%;"></div>
-                <div class="portfolio-meter-percent-tick" style="left: 7.7%;"></div>
-                <div class="portfolio-meter-percent-tick" style="left: 15.4%;"></div>
-                <span class="portfolio-meter-percent-label" style="left: 15.4%;">20</span>
-                
-                <div class="portfolio-meter-percent-tick" style="left: 23%;"></div>
-                <div class="portfolio-meter-percent-tick" style="left: 30.8%;"></div>
-                <span class="portfolio-meter-percent-label" style="left: 30.8%;">40</span>
-                
-                <div class="portfolio-meter-percent-tick" style="left: 38.5%;"></div>
-                <div class="portfolio-meter-percent-tick" style="left: 46.2%;"></div>
-                <span class="portfolio-meter-percent-label" style="left: 46.2%;">60</span>
-                
-                <div class="portfolio-meter-percent-tick" style="left: 53.8%;"></div>
-                <div class="portfolio-meter-percent-tick" style="left: 61.5%;"></div>
-                <span class="portfolio-meter-percent-label" style="left: 61.5%;">80</span>
-                
-                <div class="portfolio-meter-percent-tick" style="left: 76.9%;"></div>
-                <span class="portfolio-meter-percent-label" style="left: 76.9%;">100</span>
-              </div>
-              <div class="portfolio-meter-needle" id="dotpMeterNeedle"></div>
-              <div class="portfolio-meter-branding">AUDIO DESIGN STUDIOS</div>
-            </div>
-          </div>
           <div class="portfolio-controls-row">
             <div class="portfolio-volume-control">
               <div class="portfolio-volume-knob-container">
@@ -1714,7 +1391,7 @@
           <h3>Sample Works</h3>
         </div>
         
-        <!-- Module: VU Meter and Volume Control -->
+        <!-- Module: Volume Control -->
         <div class="portfolio-meter-section">
           <!-- Power Button -->
           <div class="power-button-container">
@@ -1722,77 +1399,6 @@
             <a href="../" class="power-button" aria-label="Power - Return to Design">POWER</a>
           </div>
           
-          <div class="portfolio-meter-container">
-            <div class="portfolio-meter-display" id="allWorksMeterDisplay">
-              <div class="portfolio-meter-scale">
-                <!-- Main VU line -->
-                <div class="portfolio-meter-vu-line"></div>
-                
-                <!-- Top VU scale -->
-                <div class="portfolio-meter-tick" style="left: 0%;"></div>
-                <span class="portfolio-meter-label" style="left: 0%;">20</span>
-                
-                <div class="portfolio-meter-tick" style="left: 7.7%;"></div>
-                <span class="portfolio-meter-label" style="left: 7.7%;">10</span>
-                
-                <div class="portfolio-meter-tick" style="left: 15.4%;"></div>
-                <span class="portfolio-meter-label" style="left: 15.4%;">7</span>
-                
-                <div class="portfolio-meter-tick small" style="left: 23%;"></div>
-                
-                <div class="portfolio-meter-tick" style="left: 30.8%;"></div>
-                <span class="portfolio-meter-label" style="left: 30.8%;">5</span>
-                
-                <div class="portfolio-meter-tick small" style="left: 38.5%;"></div>
-                
-                <div class="portfolio-meter-tick" style="left: 46.2%;"></div>
-                <span class="portfolio-meter-label" style="left: 46.2%;">3</span>
-                
-                <div class="portfolio-meter-tick" style="left: 53.8%;"></div>
-                <span class="portfolio-meter-label" style="left: 53.8%;">2</span>
-                
-                <div class="portfolio-meter-tick" style="left: 61.5%;"></div>
-                <span class="portfolio-meter-label" style="left: 61.5%;">1</span>
-                
-                <div class="portfolio-meter-tick" style="left: 76.9%;"></div>
-                <span class="portfolio-meter-label" style="left: 76.9%;">0</span>
-                
-                <div class="portfolio-meter-tick" style="left: 84.6%;"></div>
-                <span class="portfolio-meter-label red" style="left: 84.6%;">1</span>
-                
-                <div class="portfolio-meter-tick" style="left: 92.3%;"></div>
-                <span class="portfolio-meter-label red" style="left: 92.3%;">2</span>
-                
-                <div class="portfolio-meter-tick" style="left: 100%;"></div>
-                <span class="portfolio-meter-label red" style="left: 100%;">3</span>
-                
-                <!-- Bottom percentage line -->
-                <div class="portfolio-meter-percent-line"></div>
-                
-                <div class="portfolio-meter-percent-tick" style="left: 0%;"></div>
-                <div class="portfolio-meter-percent-tick" style="left: 7.7%;"></div>
-                <div class="portfolio-meter-percent-tick" style="left: 15.4%;"></div>
-                <span class="portfolio-meter-percent-label" style="left: 15.4%;">20</span>
-                
-                <div class="portfolio-meter-percent-tick" style="left: 23%;"></div>
-                <div class="portfolio-meter-percent-tick" style="left: 30.8%;"></div>
-                <span class="portfolio-meter-percent-label" style="left: 30.8%;">40</span>
-                
-                <div class="portfolio-meter-percent-tick" style="left: 38.5%;"></div>
-                <div class="portfolio-meter-percent-tick" style="left: 46.2%;"></div>
-                <span class="portfolio-meter-percent-label" style="left: 46.2%;">60</span>
-                
-                <div class="portfolio-meter-percent-tick" style="left: 53.8%;"></div>
-                <div class="portfolio-meter-percent-tick" style="left: 61.5%;"></div>
-                <span class="portfolio-meter-percent-label" style="left: 61.5%;">80</span>
-                
-                <div class="portfolio-meter-percent-tick" style="left: 76.9%;"></div>
-                <span class="portfolio-meter-percent-label" style="left: 76.9%;">100</span>
-              </div>
-              <div class="portfolio-meter-needle" id="allWorksMeterNeedle"></div>
-              <div class="portfolio-meter-branding">AUDIO DESIGN STUDIOS</div>
-            </div>
-          </div>
           <div class="portfolio-controls-row">
             <div class="portfolio-volume-control">
               <div class="portfolio-volume-knob-container">
@@ -1834,12 +1440,11 @@
   </section>
 
   <!-- ========================================================================
-       SCRIPTS (Combined: Matrix + Design + Compose + Music)
+       SCRIPTS (Original Scores + Sample Works players)
        ======================================================================== -->
 
   <!-- Content Configuration & Dynamic Loader -->
-  <script src="../content.js?v=1797461333"></script>
-  <script src="./compose-players.js?v=1797461333"></script>
+  <script src="../content.js?v=1797781963"></script>
 
 
 
@@ -1881,10 +1486,8 @@
       // MOBILE AUDIO PLAYBACK MANAGER - Handles screen lock & interruptions
       // ====================================================================
       const audioStates = {
-        design: { wasPlaying: false, audio: null, context: null },
         dotp: { wasPlaying: false, audio: null, context: null },
         allWorks: { wasPlaying: false, audio: null, context: null },
-        beforeAfter: { wasPlaying: false, audio: null, context: null, audioB: null },
         ai: { wasPlaying: false, audio: null, context: null, audioB: null }
       };
 
@@ -1992,344 +1595,7 @@
       };
 
       // ====================================================================
-      // 1. DESIGN PLAYER
-      // ====================================================================
-      const designTracks = [
-        { title: 'Retrowave Pop Demo', url: '../allworks/Retrowave Synth Demo 2_03022026.mp3' },
-        { title: 'Retrowave Demo 2', url: '../allworks/Retrowave Demo 2_75bpm_03022026.mp3' },
-        { title: 'Bass Stinger (Design Demo)', url: '../allworks/Shifting of Khamsin Wind.mp3' },
-        { title: 'Perfume Trap (Instrumental)', url: '../allworks/Perfume Trap_INST_02252026.mp3' },
-        { title: 'Seen To Be (Instrumental)', url: '../allworks/Seen To Be_INST_02252026.mp3' }
-      ];
-
-      let designCurrentTrack = 0;
-      let designIsPlaying = false;
-      const designAudio = new Audio();
-      designAudio.preload = 'metadata';
-      window._designAudio = designAudio;
-      window._designTitle = '';
-      
-      const designAudioContext = new (window.AudioContext || window.webkitAudioContext)();
-      const designAnalyser = designAudioContext.createAnalyser();
-      const designGain = designAudioContext.createGain();
-      
-      designAnalyser.fftSize = 256;
-      designAnalyser.smoothingTimeConstant = 0.92;
-      designGain.gain.value = 1;
-
-      let designVolumeDb = 0;
-      let designCurrentNeedleAngle = -50;
-      let designSourceConnected = false;
-      let designKnobAngle = 360;
-      let designProgressFill = null;
-      let designScrubber = null;
-      let designProgressRAF = null;
-
-      function designLoadTrack(index) {
-        if (index < 0 || index >= designTracks.length) return;
-        
-        designCurrentTrack = index;
-        const track = designTracks[index];
-        
-        designAudio.src = track.url;
-        window._designTitle = track.title || '';
-        
-        // Reset progress bar
-        if (designProgressFill) designProgressFill.style.width = '0%';
-        if (designScrubber) designScrubber.style.left = '0%';
-        
-        document.getElementById('designNowPlaying').textContent = track.title;
-        
-        document.querySelectorAll('#designPlaylistTracks .track-item').forEach((item, i) => {
-          item.classList.toggle('active', i === index);
-          if (i === index) {
-            const timeEl = item.querySelector('.track-item-time');
-            if (timeEl) timeEl.textContent = '0:00';
-          }
-        });
-      }
-
-      function designTogglePlay() {
-        if (!designAudio.paused) {
-          designAudio.pause();
-        } else {
-          designAudio.play().catch(e => console.warn('Audio play failed:', e));
-        }
-      }
-
-      function designPrevTrack() {
-        designCurrentTrack = (designCurrentTrack - 1 + designTracks.length) % designTracks.length;
-        designLoadTrack(designCurrentTrack);
-        if (designIsPlaying) {
-          designAudio.addEventListener('canplay', () => {
-            designAudio.play().catch(e => console.warn('Audio play failed:', e));
-          }, { once: true });
-        }
-      }
-
-      function designNextTrack(forcePlay) {
-        designCurrentTrack = (designCurrentTrack + 1) % designTracks.length;
-        designLoadTrack(designCurrentTrack);
-        if (forcePlay === true || designIsPlaying) {
-          designAudio.addEventListener('canplay', () => {
-            designAudio.play().catch(e => console.warn('Audio play failed:', e));
-          }, { once: true });
-        }
-      }
-
-      function designUpdateProgress() {
-        if (designAudio.duration && designProgressFill && designScrubber) {
-          const progress = (designAudio.currentTime / designAudio.duration) * 100;
-          designProgressFill.style.width = progress + '%';
-          designScrubber.style.left = progress + '%';
-          
-          const trackItems = document.querySelectorAll('#designPlaylistTracks .track-item');
-          if (trackItems[designCurrentTrack]) {
-            const timeEl = trackItems[designCurrentTrack].querySelector('.track-item-time');
-            if (timeEl) {
-              timeEl.textContent = `${formatTime(designAudio.currentTime)} / ${formatTime(designAudio.duration)}`;
-            }
-          }
-        }
-      }
-
-      function designStartProgressLoop() {
-        if (designProgressRAF) cancelAnimationFrame(designProgressRAF);
-        const step = () => {
-          if (designIsPlaying) {
-            designUpdateProgress();
-            designProgressRAF = requestAnimationFrame(step);
-          } else {
-            designProgressRAF = null;
-          }
-        };
-        designProgressRAF = requestAnimationFrame(step);
-      }
-
-      function designStopProgressLoop() {
-        if (designProgressRAF) {
-          cancelAnimationFrame(designProgressRAF);
-          designProgressRAF = null;
-        }
-      }
-
-      function designSeek(e) {
-        const progressBar = e.currentTarget;
-        const rect = progressBar.getBoundingClientRect();
-        const percent = (e.clientX - rect.left) / rect.width;
-        designAudio.currentTime = percent * designAudio.duration;
-        designUpdateProgress();
-      }
-
-      function designAnimateVU() {
-        requestAnimationFrame(designAnimateVU);
-
-        const needle = document.getElementById('designMeterNeedle');
-        if (designAudio.paused) {
-          // Settle needle to rest when not playing
-          designCurrentNeedleAngle += (-50 - designCurrentNeedleAngle) * 0.05;
-          if (needle) needle.style.transform = `translateX(-50%) rotate(${designCurrentNeedleAngle}deg)`;
-          return;
-        }
-        
-        if (!designAnalyser) return;
-
-        const dataArray = new Uint8Array(designAnalyser.frequencyBinCount);
-        designAnalyser.getByteFrequencyData(dataArray);
-        
-        let sum = 0;
-        for (let i = 0; i < dataArray.length; i++) {
-          sum += dataArray[i] * dataArray[i];
-        }
-        const rms = Math.sqrt(sum / dataArray.length);
-        const normalized = Math.max(rms / 255, 0.001);
-        let db = 20 * Math.log10(normalized) + 6 + designVolumeDb;
-        
-        const vuMin = -20;
-        const vuMax = 3;
-        const angleMin = -50;
-        const angleMax = 50;
-        const clampedVU = Math.max(vuMin, Math.min(vuMax, db));
-        let normalizedVU = (clampedVU - vuMin) / (vuMax - vuMin);
-        if (clampedVU < -5) {
-          normalizedVU = Math.pow(normalizedVU, 1.5);
-        }
-        const targetAngle = angleMin + normalizedVU * (angleMax - angleMin);
-        designCurrentNeedleAngle += (targetAngle - designCurrentNeedleAngle) * 0.1;
-        
-        if (needle) {
-          needle.style.transform = `translateX(-50%) rotate(${designCurrentNeedleAngle}deg)`;
-        }
-      }
-
-      let designDragging = false;
-      let designKnobStartY = 0;
-      let designKnobStartAngle = 360;
-      let designKnobMoved = false;
-
-      function updateDesignVolumeDisplay() {
-        const knob = document.getElementById('designVolumeKnob');
-        if (knob) {
-          knob.style.transform = `rotate(${designKnobAngle - 360}deg)`;
-        }
-        const gain = Math.pow(10, designVolumeDb / 20);
-        designGain.gain.value = gain;
-      }
-
-      function designStartDrag(e) {
-        designDragging = true;
-        designKnobMoved = false;
-        designKnobStartY = e.touches ? e.touches[0].clientY : e.clientY;
-        designKnobStartAngle = designKnobAngle;
-        e.preventDefault();
-      }
-
-      function designDrag(e) {
-        if (!designDragging) return;
-        
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        const deltaY = designKnobStartY - clientY;
-        
-        if (Math.abs(deltaY) > 2) {
-          designKnobMoved = true;
-        }
-        
-        const newAngle = Math.max(180, Math.min(420, designKnobStartAngle + deltaY));
-        designKnobAngle = newAngle;
-        designVolumeDb = -40 + ((designKnobAngle - 180) / 240) * 52;
-        updateDesignVolumeDisplay();
-        
-        e.preventDefault();
-      }
-
-      function designStopDrag() {
-        if (designDragging && !designKnobMoved) {
-          designVolumeDb = 0;
-          designKnobAngle = 360;
-          updateDesignVolumeDisplay();
-        }
-        designDragging = false;
-      }
-
-      function designPopulateTrackList() {
-        const trackList = document.getElementById('designPlaylistTracks');
-        trackList.innerHTML = '';
-        
-        designTracks.forEach((track, index) => {
-          const trackItem = document.createElement('div');
-          trackItem.className = 'track-item';
-          trackItem.innerHTML = `
-            <div class="track-item-number">${(index + 1)}</div>
-            <div class="track-item-title">${track.title}</div>
-            <div class="track-item-time">0:00</div>
-          `;
-          trackItem.addEventListener('click', () => {
-            designLoadTrack(index);
-            if (designIsPlaying) {
-              designAudio.addEventListener('canplay', () => {
-                designAudio.play().catch(e => console.warn('Audio play failed:', e));
-              }, { once: true });
-            } else {
-              designTogglePlay();
-            }
-          });
-          trackList.appendChild(trackItem);
-        });
-      }
-
-      // Initialize Design Player
-      const knob = document.getElementById('designVolumeKnob');
-      if (knob) {
-        knob.style.transform = `rotate(0deg)`;
-      }
-      
-      const mainWave = document.getElementById('designMainWave');
-      if (mainWave) {
-        designProgressFill = document.createElement('div');
-        designProgressFill.className = 'main-player-progress-fill';
-        designProgressFill.style.width = '0%';
-        mainWave.appendChild(designProgressFill);
-        
-        designScrubber = document.createElement('div');
-        designScrubber.className = 'main-player-scrubber';
-        mainWave.appendChild(designScrubber);
-      }
-      
-      designPopulateTrackList();
-      
-      if (designTracks.length > 0) {
-        const firstTrack = designTracks[0];
-        document.getElementById('designNowPlaying').textContent = firstTrack.title;
-        
-        designAudio.src = firstTrack.url;
-        designAudio.preload = 'metadata';
-        
-        const trackItems = document.querySelectorAll('#designPlaylistTracks .track-item');
-        if (trackItems.length > 0) {
-          trackItems[0].classList.add('active');
-        }
-      }
-      
-      document.getElementById('designPlayPauseBtn').addEventListener('click', designTogglePlay);
-      document.getElementById('designPrevBtn').addEventListener('click', designPrevTrack);
-      document.getElementById('designNextBtn').addEventListener('click', designNextTrack);
-      mainWave.addEventListener('click', designSeek);
-      
-      designAudio.addEventListener('timeupdate', designUpdateProgress);
-      designAudio.addEventListener('ended', () => {
-        designStopProgressLoop();
-        designNextTrack(true); // keep playing through the list
-      });
-      
-      designAudio.addEventListener('play', () => {
-        if (designAudioContext.state === 'suspended') {
-          designAudioContext.resume();
-        }
-        
-        if (!designSourceConnected) {
-          const source = designAudioContext.createMediaElementSource(designAudio);
-          source.connect(designAnalyser);
-          designAnalyser.connect(designGain);
-          designGain.connect(designAudioContext.destination);
-          designSourceConnected = true;
-        }
-        designStartProgressLoop();
-        
-        // Update Media Session for lock screen controls
-        const track = designTracks[designCurrentTrack];
-        if (track) updateMediaSession(track.title);
-      });
-
-      designAudio.addEventListener('pause', designStopProgressLoop);
-
-      // Keep the play button in step with the audio, even when another
-      // player or the lock screen pauses it
-      const designSyncButton = () => {
-        designIsPlaying = !designAudio.paused;
-        document.getElementById('designPlayPauseBtn').classList.toggle('playing', designIsPlaying);
-      };
-      designAudio.addEventListener('play', designSyncButton);
-      designAudio.addEventListener('pause', designSyncButton);
-      
-      updateDesignVolumeDisplay();
-      
-      const volumeKnob = document.getElementById('designVolumeKnob');
-      if (volumeKnob) {
-        volumeKnob.addEventListener('mousedown', designStartDrag);
-        volumeKnob.addEventListener('touchstart', designStartDrag, { passive: false });
-      }
-      document.addEventListener('mousemove', designDrag);
-      document.addEventListener('touchmove', designDrag, { passive: false });
-      document.addEventListener('mouseup', designStopDrag);
-      document.addEventListener('touchend', designStopDrag);
-      
-      designAnimateVU();
-      
-      // Register Design Player for mobile audio handling
-      trackAudioState('design', designAudio, designAudioContext);
-
-      // ====================================================================
-      // 2. COMPOSE PLAYLISTS (Daughter of the Plains + All Works)
+      // 1. COMPOSE PLAYLISTS (Original Scores + Sample Works)
       // ====================================================================
       
       const audioContext = new (window.AudioContext || window.webkitAudioContext)();
@@ -2350,8 +1616,6 @@
       const dotpDataArray = new Uint8Array(dotpAnalyser.frequencyBinCount);
       const allWorksDataArray = new Uint8Array(allWorksAnalyser.frequencyBinCount);
       
-      let dotpCurrentNeedleAngle = -50;
-      let allWorksCurrentNeedleAngle = -50;
       let dotpVolumeDb = 0;
       let allWorksVolumeDb = 0;
       let dotpKnobAngle = 360;
@@ -2366,68 +1630,9 @@
       let dotpSourceConnected = false;
       let allWorksSourceConnected = false;
 
-      const dotpMeterNeedle = document.getElementById('dotpMeterNeedle');
-      const allWorksMeterNeedle = document.getElementById('allWorksMeterNeedle');
       const dotpVolumeKnob = document.getElementById('dotpVolumeKnob');
       const allWorksVolumeKnob = document.getElementById('allWorksVolumeKnob');
       
-      function updateVUMeters() {
-        requestAnimationFrame(updateVUMeters);
-
-        const dotpPlaying = !mainAudio.paused;
-        const allWorksPlaying = !allMainAudio.paused;
-
-        if (!dotpPlaying && !allWorksPlaying) {
-          // Settle needles to rest when nothing is playing
-          dotpCurrentNeedleAngle += (-50 - dotpCurrentNeedleAngle) * 0.05;
-          allWorksCurrentNeedleAngle += (-50 - allWorksCurrentNeedleAngle) * 0.05;
-          dotpMeterNeedle.style.transform = `translateX(-50%) rotate(${dotpCurrentNeedleAngle}deg)`;
-          allWorksMeterNeedle.style.transform = `translateX(-50%) rotate(${allWorksCurrentNeedleAngle}deg)`;
-          return;
-        }
-        
-        dotpAnalyser.getByteFrequencyData(dotpDataArray);
-        let dotpSum = 0;
-        for (let i = 0; i < dotpDataArray.length; i++) {
-          dotpSum += dotpDataArray[i] * dotpDataArray[i];
-        }
-        const dotpRms = Math.sqrt(dotpSum / dotpDataArray.length);
-        const dotpNormalized = Math.max(dotpRms / 255, 0.001);
-        let dotpDb = 20 * Math.log10(dotpNormalized) + 6 + dotpVolumeDb;
-        
-        const vuMin = -20;
-        const vuMax = 3;
-        const angleMin = -50;
-        const angleMax = 50;
-        const dotpClampedVU = Math.max(vuMin, Math.min(vuMax, dotpDb));
-        let dotpNormalizedVU = (dotpClampedVU - vuMin) / (vuMax - vuMin);
-        if (dotpClampedVU < -5) {
-          dotpNormalizedVU = Math.pow(dotpNormalizedVU, 1.5);
-        }
-        const dotpTargetAngle = angleMin + dotpNormalizedVU * (angleMax - angleMin);
-        dotpCurrentNeedleAngle += (dotpTargetAngle - dotpCurrentNeedleAngle) * 0.1;
-        dotpMeterNeedle.style.transform = `translateX(-50%) rotate(${dotpCurrentNeedleAngle}deg)`;
-        
-        allWorksAnalyser.getByteFrequencyData(allWorksDataArray);
-        let allWorksSum = 0;
-        for (let i = 0; i < allWorksDataArray.length; i++) {
-          allWorksSum += allWorksDataArray[i] * allWorksDataArray[i];
-        }
-        const allWorksRms = Math.sqrt(allWorksSum / allWorksDataArray.length);
-        const allWorksNormalized = Math.max(allWorksRms / 255, 0.001);
-        let allWorksDb = 20 * Math.log10(allWorksNormalized) + 6 + allWorksVolumeDb;
-        
-        const allWorksClampedVU = Math.max(vuMin, Math.min(vuMax, allWorksDb));
-        let allWorksNormalizedVU = (allWorksClampedVU - vuMin) / (vuMax - vuMin);
-        if (allWorksClampedVU < -5) {
-          allWorksNormalizedVU = Math.pow(allWorksNormalizedVU, 1.5);
-        }
-        const allWorksTargetAngle = angleMin + allWorksNormalizedVU * (angleMax - angleMin);
-        allWorksCurrentNeedleAngle += (allWorksTargetAngle - allWorksCurrentNeedleAngle) * 0.1;
-        allWorksMeterNeedle.style.transform = `translateX(-50%) rotate(${allWorksCurrentNeedleAngle}deg)`;
-      }
-      
-      updateVUMeters();
       
       function updateDotpVolumeDisplay() {
         dotpVolumeKnob.style.transform = `rotate(${dotpKnobAngle - 360}deg)`;
@@ -2695,6 +1900,7 @@
           
           const itemScrubber = itemProgressEl?.parentElement?.querySelector('.track-item-scrubber');
           ctx.current = { btn, itemProgressEl, itemScrubber, timeEl, track };
+          if (playerKey === 'dotp' && scoreCarousel) scoreCarousel.showTrack(track);
 
           const buttons = getTrackButtons(playerKey);
           const trackItems = buttons.map(b => b.closest('.track-item'));
@@ -2814,13 +2020,124 @@
       attachAudioEvents('dotp');
       attachAudioEvents('allWorks');
 
+      // ------------------------------------------------------------------
+      // ORIGINAL SCORES
+      // To add a project: add an entry to SCORE_PROJECTS (its image is a
+      // slide in the carousel), then add tracks below with project: '<key>'.
+      // Slides appear in the order the projects are listed here.
+      // ------------------------------------------------------------------
+      const SCORE_PROJECTS = {
+        dotp: {
+          name: 'Daughter of the Plains',
+          image: '../daughteroftheplains/daughteroftheplains800.webp'
+        }
+      };
+
       const daughterOfPlainsData = [
-        { title: 'Daughter of the Plains (Score)', url: '../daughteroftheplains/01daughteroftheplainsscore.mp3' },
-        { title: 'BIG', url: '../daughteroftheplains/02big.mp3' },
-        { title: 'Alisons Theme', url: '../daughteroftheplains/03alisonstheme.mp3' },
-        { title: 'Like A Child', url: '../daughteroftheplains/04likeachild.mp3' },
-        { title: 'Daughter of the Plains (Motif)', url: '../daughteroftheplains/05daughteroftheplainsmotif.mp3' }
+        { title: 'Daughter of the Plains (Score)', url: '../daughteroftheplains/01daughteroftheplainsscore.mp3', project: 'dotp' },
+        { title: 'BIG', url: '../daughteroftheplains/02big.mp3', project: 'dotp' },
+        { title: 'Alisons Theme', url: '../daughteroftheplains/03alisonstheme.mp3', project: 'dotp' },
+        { title: 'Like A Child', url: '../daughteroftheplains/04likeachild.mp3', project: 'dotp' },
+        { title: 'Daughter of the Plains (Motif)', url: '../daughteroftheplains/05daughteroftheplainsmotif.mp3', project: 'dotp' }
       ];
+
+      // Artwork carousel: cycles on its own while the player is idle, and
+      // jumps to (and holds) the current track's artwork while it plays.
+      const scoreCarousel = (function () {
+        const root = document.getElementById('scoreCarousel');
+        const track = document.getElementById('scoreCarouselTrack');
+        const dotsEl = document.getElementById('scoreCarouselDots');
+        const caption = document.getElementById('scoreCarouselCaption');
+        if (!root || !track) return null;
+        const prevBtn = root.querySelector('.score-carousel-prev');
+        const nextBtn = root.querySelector('.score-carousel-next');
+        const keys = Object.keys(SCORE_PROJECTS);
+        const AUTO_MS = 5000;
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let index = 0, timer = null, holding = false, hovering = false;
+
+        track.innerHTML = '';
+        const slides = keys.map((key, i) => {
+          const p = SCORE_PROJECTS[key];
+          const slide = document.createElement('div');
+          slide.className = 'score-carousel-slide' + (i === 0 ? ' is-active' : '');
+          slide.setAttribute('role', 'group');
+          slide.setAttribute('aria-roledescription', 'slide');
+          slide.setAttribute('aria-label', p.name);
+          const img = document.createElement('img');
+          img.src = p.image;
+          img.alt = p.name;
+          img.decoding = 'async';
+          if (i === 0) { img.loading = 'eager'; img.fetchPriority = 'high'; } else { img.loading = 'lazy'; }
+          slide.appendChild(img);
+          track.appendChild(slide);
+          return slide;
+        });
+
+        const dots = keys.map((key, i) => {
+          const d = document.createElement('button');
+          d.type = 'button';
+          d.className = 'score-carousel-dot' + (i === 0 ? ' is-active' : '');
+          d.setAttribute('aria-label', 'Show ' + SCORE_PROJECTS[key].name);
+          d.addEventListener('click', (e) => { e.stopPropagation(); go(i); restart(); });
+          dotsEl.appendChild(d);
+          return d;
+        });
+
+        const multi = slides.length > 1;
+        root.classList.toggle('is-multi', multi);
+        if (multi) { prevBtn.hidden = false; nextBtn.hidden = false; dotsEl.hidden = false; }
+
+        function go(i) {
+          if (!slides.length) return;
+          const n = slides.length;
+          const next = ((i % n) + n) % n;
+          if (next === index && slides[index].classList.contains('is-active')) return;
+          const dir = (next > index || (index === n - 1 && next === 0)) ? 1 : -1;
+          slides.forEach((s, k) => {
+            s.classList.remove('is-active', 'from-left', 'from-right');
+            if (k === next) s.classList.add('is-active');
+            else s.classList.add(dir > 0 ? 'from-left' : 'from-right');
+          });
+          dots.forEach((d, k) => d.classList.toggle('is-active', k === next));
+          index = next;
+          if (caption) caption.textContent = SCORE_PROJECTS[keys[index]].name;
+        }
+
+        function stop() { clearInterval(timer); timer = null; }
+        function restart() {
+          stop();
+          if (!multi || holding || hovering || reduceMotion) return;
+          timer = setInterval(() => go(index + 1), AUTO_MS);
+        }
+
+        prevBtn.addEventListener('click', (e) => { e.stopPropagation(); go(index - 1); restart(); });
+        nextBtn.addEventListener('click', (e) => { e.stopPropagation(); go(index + 1); restart(); });
+        root.addEventListener('mouseenter', () => { hovering = true; stop(); });
+        root.addEventListener('mouseleave', () => { hovering = false; restart(); });
+
+        // Swipe on touch screens
+        let touchX = null;
+        root.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+        root.addEventListener('touchend', (e) => {
+          if (touchX === null || !multi) return;
+          const dx = e.changedTouches[0].clientX - touchX;
+          touchX = null;
+          if (Math.abs(dx) > 30) { go(index + (dx < 0 ? 1 : -1)); restart(); }
+        });
+
+        restart();
+
+        return {
+          // Bring up the artwork assigned to a track
+          showTrack(t) {
+            const k = t && t.project ? keys.indexOf(t.project) : -1;
+            if (k >= 0) go(k);
+          },
+          hold() { holding = true; stop(); },
+          release() { holding = false; restart(); }
+        };
+      })();
 
       const allWorksData = [
         { title: 'Ocean Etude (Chopin)', url: '../allworks/Chopin_Etude_Opus_25_No. 12_C Minor_FullMix.mp3' },
@@ -2914,6 +2231,14 @@
         item.appendChild(btn);
 
         return item;
+      }
+
+      if (scoreCarousel) {
+        mainAudio.addEventListener('play', () => {
+          if (players.dotp && players.dotp.current) scoreCarousel.showTrack(players.dotp.current.track);
+          scoreCarousel.hold();
+        });
+        mainAudio.addEventListener('pause', () => scoreCarousel.release());
       }
 
       const dotpEl = document.getElementById('dotpPlaylist');
@@ -3013,47 +2338,11 @@
       trackAudioState('allWorks', allMainAudio, audioContext);
 
       // ====================================================================
-      // 3. MUSIC - BEFORE/AFTER PLAYER (Using modular player system)
-      // ====================================================================
-      
-      const baTracks = [
-        { id: 1, title: 'Particle Ladder', before: '../highlights/Particle Ladder-KB-01-28-26_RAW.mp3', after: '../highlights/Particle Ladder-KB-01-28-26_FullMix.mp3' },
-        { id: 2, title: 'Chopin - Etude Op. 25 No. 12 (C Minor)', before: '../allworks/Chopin_Etude_Opus_25_No. 12_C Minor_Unmixed.mp3', after: '../allworks/Chopin_Etude_Opus_25_No. 12_C Minor_FullMix.mp3' },
-        { id: 3, title: 'Hysteria (Drum Cover)', before: '../highlights/B_hysteriadrum.mp3', after: '../highlights/A_hysteriadrum.mp3' },
-        { id: 4, title: 'Near Wild Heaven (R.E.M. Cover)', before: '../highlights/B_NearWildHeaven_12072025.mp3', after: '../highlights/A_NearWildHeaven_12072025.mp3' },
-        { id: 5, title: "We're In This Together (NIN Drum Cover)", before: '../highlights/B_wereinthistogetherdrum.mp3', after: '../highlights/A_wereinthistogetherdrum.mp3' },
-        { id: 6, title: 'Fortunate Supportive Thoughts', before: '../highlights/FortunateSupportiveThoughts_Dry.mp3', after: '../highlights/FortunateSupportiveThoughts_FullMix.mp3' },
-        { id: 7, title: 'Reggae Lights', before: '../highlights/ReggaeLights_Dry.mp3', after: '../highlights/ReggaeLights_FullMix.mp3' }
-      ];
-
-      const baPlayer = createBAPlayer({
-        tracks: baTracks,
-        meterNeedleId: 'baMeterNeedle',
-        toggleButtonId: 'baToggleButton',
-        beforeLabelClass: 'ba-toggle-before',
-        afterLabelClass: 'ba-toggle-after',
-        bypassLabelId: 'baBypassLabel',
-        volumeKnobId: 'baVolumeKnob',
-        volumeValueId: 'baVolumeValue',
-        playPauseBtnId: 'baPlayPauseBtn',
-        prevBtnId: 'baPrevBtn',
-        nextBtnId: 'baNextBtn',
-        nowPlayingId: 'baNowPlaying',
-        progressWrapperId: 'baWave',
-        trackListId: 'baPlaylistTracks'
-      });
-      
-      // Expose for track analyzer
-      window._baPlayer = baPlayer;
-
-      // ====================================================================
       // ONE PLAYER AT A TIME - starting any player pauses the others
       // ====================================================================
       const playerGroups = [
-        [designAudio],
         [mainAudio],
-        [allMainAudio],
-        [baPlayer.beforeAudio, baPlayer.afterAudio] // before/after pair counts as one player
+        [allMainAudio]
       ];
       playerGroups.forEach((group) => {
         group.forEach((audio) => {
@@ -3066,8 +2355,6 @@
         });
       });
 
-      // Register Before/After Player for mobile audio handling
-      trackAudioState('beforeAfter', baPlayer.beforeAudio, baPlayer.audioContext, baPlayer.afterAudio);
     });
   </script>
 
@@ -3122,13 +2409,6 @@
           </div>
         </li>
         <li>
-          <span class="player-info-icon">&#8651;</span>
-          <div>
-            <strong>Dry / Wet Toggle</strong>
-            <p>On the Analog Processing player, use this toggle to switch between the unprocessed (Dry) and processed (Wet) signal for a direct A/B comparison.</p>
-          </div>
-        </li>
-        <li>
           <span class="player-info-icon">&#9741;</span>
           <div>
             <strong>Analyze</strong>
@@ -3179,24 +2459,6 @@
     closeBtn.addEventListener('click', closeModal);
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
-
-    // ── Analog Processing (BA before/after player) ────────────────────────────
-    document.getElementById('baAnalyzeBtn')?.addEventListener('click', () => {
-      const url   = window._baPlayer?.getActiveUrl();
-      const title = window._baPlayer?.getActiveTitle();
-      if (!url) { alert('Load a track first.'); return; }
-      modal.style.display = 'flex';
-      AudioAnalyzer.run(url, title || 'Analog Processing', results);
-    });
-
-    // ── Productions ───────────────────────────────────────────────────────────
-    document.getElementById('designAnalyzeBtn')?.addEventListener('click', () => {
-      const audio = window._designAudio;
-      const title = window._designTitle;
-      if (!audio?.src || audio.src === window.location.href) { alert('Load a track first.'); return; }
-      modal.style.display = 'flex';
-      AudioAnalyzer.run(audio.src, title || 'Productions', results);
-    });
 
     // ── Daughter of the Plains ────────────────────────────────────────────────
     document.getElementById('dotpAnalyzeBtn')?.addEventListener('click', () => {
