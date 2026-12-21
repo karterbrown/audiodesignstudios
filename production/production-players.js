@@ -352,8 +352,8 @@ const inactiveAudio = afterMode ? beforeAudio : afterAudio;
     if (Math.abs(deltaY) > 2) knobMoved = true;
     const newAngle = Math.max(180, Math.min(420, knobStartAngle + deltaY));
     knobAngle = newAngle;
-    const normalizedPos = (knobAngle - 180) / 240;
-    volumeDb = -40 + normalizedPos * 52;
+    // centre (360) = 0 dB, bottom of travel = -40 dB, top = +12 dB
+    volumeDb = knobAngle < 360 ? (knobAngle - 360) / 180 * 40 : (knobAngle - 360) / 60 * 12;
     updateVolumeDisplay();
     if (e.touches) e.preventDefault();
   }

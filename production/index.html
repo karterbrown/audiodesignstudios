@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="./production.css?v=1797781963" />
+  <link rel="stylesheet" href="./production.css?v=1797816327" />
   
   <style>
     /* Hidden Tracks Page Specific Styles */
@@ -1265,6 +1265,7 @@
        ========================================================================== */
 
   </style>
+  <link rel="stylesheet" href="../players.css?v=1797816327" />
 </head>
 
 <body>
@@ -1310,7 +1311,7 @@
   <!-- Audio Players: Design + Analog Processing -->
   <section class="playlists-section">
     <div class="playlists-container design-analog-container">
-    <div class="hidden-player-card">
+    <div class="hidden-player-card pl-card">
       <h2 class="hidden-player-title">Analog Processing</h2>
       <!-- Dry/Wet Toggle + Volume -->
       <div class="ba-global-toggle-section">
@@ -1367,7 +1368,7 @@
       </div>
     </div>
 
-    <div class="design-player-card">
+    <div class="design-player-card pl-card">
       <h2 class="design-player-title">Productions</h2>
       
       <!-- Module: Volume Control -->
@@ -1421,8 +1422,8 @@
        ======================================================================== -->
 
   <!-- Content Configuration & Dynamic Loader -->
-  <script src="../content.js?v=1797781963"></script>
-  <script src="./production-players.js?v=1797781963"></script>
+  <script src="../content.js?v=1797816327"></script>
+  <script src="./production-players.js?v=1797816327"></script>
 
 
 
@@ -1736,7 +1737,7 @@
         
         const newAngle = Math.max(180, Math.min(420, designKnobStartAngle + deltaY));
         designKnobAngle = newAngle;
-        designVolumeDb = -40 + ((designKnobAngle - 180) / 240) * 52;
+        designVolumeDb = (designKnobAngle < 360 ? (designKnobAngle - 360) / 180 * 40 : (designKnobAngle - 360) / 60 * 12);
         updateDesignVolumeDisplay();
         
         e.preventDefault();
@@ -2053,5 +2054,6 @@
   })();
   </script>
 
+  <script src="../players-ui.js?v=1797816327"></script>
 </body>
 </html>

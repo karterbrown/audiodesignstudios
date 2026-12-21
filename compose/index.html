@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="./compose.css?v=1797781963" />
+  <link rel="stylesheet" href="./compose.css?v=1797816327" />
   
   <style>
     /* Hidden Tracks Page Specific Styles */
@@ -1265,6 +1265,7 @@
        ========================================================================== */
 
   </style>
+  <link rel="stylesheet" href="../players.css?v=1797816327" />
 </head>
 
 <body>
@@ -1315,7 +1316,7 @@
     <div class="playlists-container">
       
       <!-- Left Playlist: Original Scores -->
-      <div class="playlist-card">
+      <div class="playlist-card pl-card">
         <!-- Artwork carousel & Title (slides are built from SCORE_PROJECTS in the script) -->
         <div class="playlist-card-header">
           <div class="playlist-album-art score-carousel" id="scoreCarousel" role="region" aria-roledescription="carousel" aria-label="Original Scores artwork">
@@ -1378,7 +1379,7 @@
       </div>
 
       <!-- Right Playlist: All Works -->
-      <div class="playlist-card">
+      <div class="playlist-card pl-card">
         <!-- Album Art & Title -->
         <div class="playlist-card-header">
           <div class="playlist-album-art">
@@ -1444,7 +1445,7 @@
        ======================================================================== -->
 
   <!-- Content Configuration & Dynamic Loader -->
-  <script src="../content.js?v=1797781963"></script>
+  <script src="../content.js?v=1797816327"></script>
 
 
 
@@ -1665,7 +1666,7 @@
         if (Math.abs(deltaY) > 2) dotpKnobMoved = true;
         const newAngle = Math.max(180, Math.min(420, dotpKnobStartAngle + deltaY));
         dotpKnobAngle = newAngle;
-        dotpVolumeDb = -40 + ((dotpKnobAngle - 180) / 240) * 52;
+        dotpVolumeDb = (dotpKnobAngle < 360 ? (dotpKnobAngle - 360) / 180 * 40 : (dotpKnobAngle - 360) / 60 * 12);
         updateDotpVolumeDisplay();
       });
       
@@ -1692,7 +1693,7 @@
         if (Math.abs(deltaY) > 2) dotpKnobMoved = true;
         const newAngle = Math.max(180, Math.min(420, dotpKnobStartAngle + deltaY));
         dotpKnobAngle = newAngle;
-        dotpVolumeDb = -40 + ((dotpKnobAngle - 180) / 240) * 52;
+        dotpVolumeDb = (dotpKnobAngle < 360 ? (dotpKnobAngle - 360) / 180 * 40 : (dotpKnobAngle - 360) / 60 * 12);
         updateDotpVolumeDisplay();
         e.preventDefault();
       }, { passive: false });
@@ -1725,7 +1726,7 @@
         if (Math.abs(deltaY) > 2) allWorksKnobMoved = true;
         const newAngle = Math.max(180, Math.min(420, allWorksKnobStartAngle + deltaY));
         allWorksKnobAngle = newAngle;
-        allWorksVolumeDb = -40 + ((allWorksKnobAngle - 180) / 240) * 52;
+        allWorksVolumeDb = (allWorksKnobAngle < 360 ? (allWorksKnobAngle - 360) / 180 * 40 : (allWorksKnobAngle - 360) / 60 * 12);
         updateAllWorksVolumeDisplay();
       });
       
@@ -1752,7 +1753,7 @@
         if (Math.abs(deltaY) > 2) allWorksKnobMoved = true;
         const newAngle = Math.max(180, Math.min(420, allWorksKnobStartAngle + deltaY));
         allWorksKnobAngle = newAngle;
-        allWorksVolumeDb = -40 + ((allWorksKnobAngle - 180) / 240) * 52;
+        allWorksVolumeDb = (allWorksKnobAngle < 360 ? (allWorksKnobAngle - 360) / 180 * 40 : (allWorksKnobAngle - 360) / 60 * 12);
         updateAllWorksVolumeDisplay();
         e.preventDefault();
       }, { passive: false });
@@ -2478,5 +2479,6 @@
   })();
   </script>
 
+  <script src="../players-ui.js?v=1797816327"></script>
 </body>
 </html>
